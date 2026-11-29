@@ -2,7 +2,7 @@ import Link from "next/link"
 import { Children, Fragment, isValidElement, type ReactNode } from "react"
 import { Icon } from "@/components/brand/icon"
 import type { IconName } from "@/lib/icons"
-import { getLocale, t } from "@/lib/i18n"
+import { getLocale, t, type Locale } from "@/lib/i18n"
 import { NAV } from "@/lib/nav"
 import { cn } from "@/lib/utils"
 import { OnThisPage, type PageAnchor } from "./on-this-page"
@@ -31,11 +31,133 @@ export function Eyebrow({ path, children, className }: { path?: string; children
   )
 }
 
+const PAGE_LABELS: Record<string, string> = {
+  "Templates · Print & events": "模板 · 印刷与活动",
+  "Templates · Slides": "模板 · 演示文稿",
+  "Templates · Social": "模板 · 社交媒体",
+  "Resources · Design tokens": "交付 · 设计令牌",
+  "Guidelines · Typography": "指南 · 字体",
+  "Templates · Video": "模板 · 视频",
+  "Guidelines · Voice": "指南 · 语言与文案",
+  "Templates · Advertising": "模板 · 广告投放",
+  "Resources · AI agents": "交付 · AI agent",
+  "Guidelines · Color": "指南 · 色彩",
+  "Templates · Article covers": "模板 · 文章封面",
+  "Guidelines · Data visualisation": "指南 · 数据可视化",
+  "Resources · Downloads": "交付 · 资源下载",
+  "Guidelines · Graphics": "指南 · 图形语言",
+  "Guidelines · Icons": "指南 · 图标",
+  "Guidelines · Logo": "指南 · 标志",
+  "Guidelines · Motion": "指南 · 动效",
+  "Guidelines · Web & UI": "指南 · 网站与组件",
+}
+
+const SECTION_TAGS: Record<string, string> = {
+  "Campaign system": "投放体系",
+  Messages: "信息",
+  Sizes: "尺寸",
+  Templates: "模板",
+  "Animated banners": "动态横幅",
+  "Do & Don't": "正误",
+  "DESIGN.md": "DESIGN.md",
+  Skill: "Skill",
+  "Brand colours": "品牌色",
+  Proportion: "比例",
+  Scales: "色阶",
+  Status: "状态",
+  "Semantic tokens": "语义色",
+  Contrast: "对比度",
+  "Data colours": "数据色",
+  Syntax: "代码配色",
+  Anatomy: "结构",
+  Principles: "原则",
+  Palette: "色板",
+  "Chart types": "图表类型",
+  Benchmarks: "基准测试",
+  Logo: "标志",
+  "Code & agents": "代码与 agent",
+  Fonts: "字体",
+  "Terms of use": "使用条款",
+  Model: "模型",
+  "Stripe signature": "条带签名",
+  "Shard matrix": "分片矩阵",
+  Grid: "网格",
+  Diagrams: "架构图",
+  Imagery: "图像",
+  Construction: "绘制",
+  "Icon set": "图标集",
+  Usage: "使用",
+  Wordmark: "字标",
+  Symbol: "符号",
+  "Colour versions": "色彩版本",
+  "Clear space & size": "安全区与尺寸",
+  Lockups: "组合",
+  Misuse: "误用",
+  Name: "名称",
+  Files: "文件",
+  Easing: "缓动",
+  Duration: "时长",
+  "Brand moves": "品牌动作",
+  "Micro-interactions": "微交互",
+  Implementation: "实现",
+  "Brand core": "品牌核心",
+  Personality: "品牌性格",
+  "Design principles": "设计原则",
+  "Core standards": "核心规范",
+  "Brand facts": "品牌事实",
+  Structure: "结构",
+  Resources: "资源",
+  "Print production": "印刷生产",
+  Stationery: "文具",
+  Merchandise: "周边",
+  Events: "活动",
+  "Master grid": "母版网格",
+  Layouts: "版式",
+  "PowerPoint & Keynote": "PowerPoint 与 Keynote",
+  Profiles: "资料",
+  Posts: "帖子",
+  "Writing for social": "社媒写作",
+  Tiers: "层级",
+  "Semantic colours": "语义色",
+  Typography: "字体",
+  "Space · motion": "间距与动效",
+  Source: "源文件",
+  Typefaces: "字体家族",
+  Width: "宽度",
+  "Type scale": "字号",
+  "Chinese & mixed text": "中文与混排",
+  "Numbers & units": "数字与单位",
+  Hierarchy: "层级",
+  Setup: "安装",
+  "Logo sting": "标志片头",
+  Frames: "帧",
+  Specs: "规格",
+  Voice: "口吻",
+  "Tone by context": "场景语气",
+  Terminology: "术语",
+  "Writing rules": "写作规则",
+  "Word list": "用词",
+  Examples: "示例",
+  "Foundations for UI": "界面基础",
+  Components: "组件",
+  "Page sections": "页面区块",
+  Email: "邮件",
+}
+
+function localLabel(locale: Locale, text: ReactNode, map: Record<string, string>) {
+  if (typeof text !== "string") return text
+  const zh = map[text]
+  if (!zh) throw new Error(`Missing locale label: ${text}`)
+  return t(zh, text)
+}
+
 export function PageHeader({ path, label, title, subtitle, lede, meta }: { path: string; label: ReactNode; title: ReactNode; subtitle?: ReactNode; lede?: ReactNode; meta?: { k: ReactNode; v: ReactNode }[] }) {
+  const locale = getLocale()
+  const cjk = locale === "zh" || locale === "ja"
   return (
     <header className="grid gap-5 pt-2">
-      <Eyebrow path={path}>{label}</Eyebrow>
-      <h1 className={cn("font-display text-[clamp(36px,5vw,64px)] leading-[1.08] font-extrabold tracking-[-0.02em] [font-stretch:125%]", getLocale() === "zh" && "leading-[1.18] tracking-normal")}>
+      <Eyebrow path={path}>{localLabel(locale, label, PAGE_LABELS)}</Eyebrow>
+      <h1 className={cn("font-display text-[clamp(36px,5vw,64px)] leading-[1.08] font-extrabold tracking-[-0.02em] [font-stretch:125%]", cjk && "leading-[1.18] tracking-normal")}>
         {title}
         {subtitle && String(subtitle).toLowerCase() !== String(title).toLowerCase() && <span className="mt-3 block font-sans text-lg leading-normal font-normal tracking-normal text-muted-foreground [font-stretch:100%]">{subtitle}</span>}
       </h1>
@@ -55,11 +177,13 @@ export function PageHeader({ path, label, title, subtitle, lede, meta }: { path:
 
 /** Section: heading on the left, lede on the right, specimens full width below. */
 export function Section({ id, tag, title, lede, children, className }: { id?: string; tag: ReactNode; title: ReactNode; lede?: ReactNode; children?: ReactNode; className?: string }) {
+  const locale = getLocale()
+  const cjk = locale === "zh" || locale === "ja"
   return (
     <section id={id} tabIndex={id ? -1 : undefined} className={cn("grid scroll-mt-16 gap-7", className)}>
       <div className="grid gap-x-12 gap-y-4 border-t border-foreground pt-5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <h2 className={cn("grid gap-2.5 font-display text-[clamp(28px,3.2vw,40px)] leading-[1.08] font-[750] tracking-[-0.01em] [font-stretch:112%]", getLocale() === "zh" && "leading-[1.18] tracking-normal")}>
-          <span className="font-mono text-[11px] leading-none font-medium tracking-[0.08em] text-faint uppercase [font-stretch:100%]">{tag}</span>
+        <h2 className={cn("grid gap-2.5 font-display text-[clamp(28px,3.2vw,40px)] leading-[1.08] font-[750] tracking-[-0.01em] [font-stretch:112%]", cjk && "leading-[1.18] tracking-normal")}>
+          <span className="font-mono text-[11px] leading-none font-medium tracking-[0.08em] text-faint uppercase [font-stretch:100%]">{localLabel(locale, tag, SECTION_TAGS)}</span>
           {id ? <a href={`#${id}`} className="group flex items-center gap-3 text-foreground">{title}<Icon name="webhook" className="size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" /></a> : title}
         </h2>
         {lede && <div className="grid gap-3 text-[17px] leading-[1.7] text-subtle">{lede}</div>}
@@ -185,7 +309,7 @@ export function PageFooter({ slug }: { slug: string }) {
   const i = flat.findIndex((x) => x.slug === slug)
   const prev = i > 0 ? flat[i - 1] : null
   const next = i >= 0 && i < flat.length - 1 ? flat[i + 1] : null
-  const name = (x: (typeof flat)[number]) => (locale === "zh" ? x.zh : x.en)
+  const name = (x: (typeof flat)[number]) => t(x.zh, x.en)
   const to = (x: (typeof flat)[number]) => (x.slug ? `/${locale}/${x.slug}/` : `/${locale}/`)
   return (
     <footer className="grid gap-6 border-t border-border pt-6">

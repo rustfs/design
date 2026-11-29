@@ -1,6 +1,6 @@
 # Contributing to the RustFS Design System
 
-This repository publishes the official RustFS design guidelines at `/en/` (default) and `/zh/`. Every page is public. Read this document before adding or changing a page or template.
+This repository publishes the official RustFS design guidelines at `/en/` (default), `/zh/`, `/fr/`, `/de/`, `/ja/`, `/pt/` and `/es/`. Every page is public. Read this document before adding or changing a page or template.
 
 ## Stack
 
@@ -17,14 +17,14 @@ The guidelines are an official publication. Write them as standards, not as a re
 - Keep repository structure, commands and maintenance notes in `README.md` and this file, never on site pages.
 - Cite figures with a source and a date, for example 「数据来源：RustFS 官方网站。统计日期：2026-10-14。」
 - No superlatives, no hype, no emoji. Product claims must be verifiable against the RustFS repository or an official release.
-- Every page is bilingual. Chinese and English carry the same meaning; translate the idea, not the word order. In Chinese text, put a space between Chinese and Latin characters or numbers, and write the product name as `RustFS`.
+- Every page exists in all seven locales. `t(zh, en)` and `<L zh en />` carry the Chinese and English source; French, German, Japanese, Portuguese and Spanish come from `messages/*.json`, keyed by `pairKey(zh, en)`. Add a catalog entry for every new pair. Do not fall back to another language. In Chinese text, put a space between Chinese and Latin characters or numbers, and write the product name as `RustFS`. Portuguese (`pt`) uses Brazilian usage.
 
 ## Page structure
 
 Each page lives at `app/[locale]/<slug>/page.tsx` and follows this order:
 
-1. `PageHeader` with `path="s3://rustfs-brand/<slug>/"`, a label, title, subtitle in the other language, lede and meta.
-2. `Section`s. The `tag` is the English section name; the `title` is localised with `t(zh, en)`.
+1. `PageHeader` with `path="s3://rustfs-brand/<slug>/"`, a label, title, lede and meta. The label and section tag are English keys translated for the page locale. Do not show a second language as a subtitle.
+2. `Section`s. The `tag` is the English section name from the map in `components/site/page.tsx`; the `title` is localised with `t(zh, en)`.
 3. `PageFooter slug="<slug>"`.
 
 Call `setLocale(locale)` at the top of every page and layout. Use `t(zh, en)` or `<T zh en />` for page copy in server components and `useT()` in client components.

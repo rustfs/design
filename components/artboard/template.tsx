@@ -78,14 +78,14 @@ export type TemplateProps = {
   children: ReactNode
 }
 
-export function Template({ title, spec, w, h, themes = ["ink"], langs = ["zh", "en"], file, tags = [], span = 12, note, presentGroup, className, style, children }: TemplateProps) {
+export function Template({ title, spec, w, h, themes = ["ink"], file, tags = [], span = 12, note, presentGroup, className, style, children }: TemplateProps) {
   const locale = useLocale()
   const t = useT()
   const active = useContext(FilterContext)
   const fitRef = useRef<HTMLDivElement>(null)
   const abRef = useRef<HTMLDivElement>(null)
   const [theme, setTheme] = useState<SurfaceTheme>(themes[0])
-  const [lang, setLang] = useState<Locale>(langs.includes(locale) ? locale : langs[0])
+  const lang = locale
   const [editor, setEditor] = useState<{ source: HTMLElement; fields: TextField[] } | null>(null)
   const [preview, setPreview] = useState<{ url: string; name: string; width: number; height: number } | null>(null)
   const [exporting, setExporting] = useState(false)
@@ -190,12 +190,6 @@ export function Template({ title, spec, w, h, themes = ["ink"], langs = ["zh", "
                   <span className="hidden @[560px]:inline">{th.toUpperCase()}</span>
                 </SegButton>
               ))}
-            </Seg>
-          )}
-          {langs.length > 1 && (
-            <Seg label={t("语言", "Language")}>
-              <SegButton pressed={lang === "en"} onClick={() => setLang("en")}>EN</SegButton>
-              <SegButton pressed={lang === "zh"} onClick={() => setLang("zh")}>中</SegButton>
             </Seg>
           )}
           <span className="inline-flex flex-wrap gap-1.5">

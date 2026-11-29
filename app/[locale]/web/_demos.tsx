@@ -7,7 +7,8 @@ import { Icon } from "@/components/brand/icon"
 import { Wordmark } from "@/components/brand/logo"
 import { Stripe } from "@/components/brand/stripe"
 import { copyText } from "@/components/site/copy-button"
-import { useT } from "@/components/site/locale-provider"
+import { useLocale, useT } from "@/components/site/locale-provider"
+import { fill } from "@/lib/pair-key"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { cn } from "@/lib/utils"
 import {
@@ -234,7 +235,7 @@ export function ChecksDemo() {
           {t("启用对象锁定（需先启用版本控制）", "Enable Object Lock (requires versioning)")}
         </Check>
         <Check checked={selected === 8} indeterminate={selected > 0 && selected < 8} onChange={() => setSelected(selected === 8 ? 0 : 8)}>
-          {t(`已选择 ${selected} / 8 个对象`, `${selected} of 8 objects selected`)}
+          {fill(t("已选择 {selected} / 8 个对象", "{selected} of 8 objects selected"), { selected })}
         </Check>
       </fieldset>
       <fieldset className="m-0 grid content-start gap-3.5 border-0 p-0">
@@ -322,6 +323,7 @@ export function ToastDemo() {
 /* ---------- Navigation bar ---------- */
 export function NavDemo() {
   const t = useT()
+  const locale = useLocale()
   const [open, setOpen] = useState(false)
   const links = [t("产品", "Product"), t("文档", "Docs"), t("博客", "Blog"), t("社区", "Community")]
   return (
@@ -339,7 +341,7 @@ export function NavDemo() {
         </nav>
         <div className={NAV_ACTIONS}>
           <Btn variant="ghost" size="sm" className="font-mono text-xs">
-            中 / EN
+            {locale.toUpperCase()}
           </Btn>
           <Btn variant="ghost" size="sm">
             GitHub

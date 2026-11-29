@@ -31,7 +31,7 @@ function SampleChart() {
   const bw = 92
   const gap = 10
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full overflow-visible" role="img" aria-label="Sample data bar chart">
+    <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full overflow-visible" role="img" aria-label={t("示例数据柱状图", "Sample data bar chart")}>
       {[0, 2, 4, 6, 8, 10].map((v) => (
         <g key={v}>
           <line x1={left} x2={w} y1={y(v)} y2={y(v)} className={v === 0 ? "stroke-ab-fg" : "stroke-ab-line"} strokeWidth={v === 0 ? 2 : 1.5} />
@@ -799,7 +799,7 @@ export function Deck() {
             <i className="absolute left-0 u-top-8 block h-[2px] w-[calc(75%+var(--u)*1.6875)] -translate-y-1/2 bg-ab-fg/35" />
             <i className="absolute right-0 left-[calc(75%+var(--u)*1.6875)] u-top-8 block h-0 -translate-y-1/2 border-t-2 border-dashed border-ab-fg/35" />
             {MILESTONES.map((m) => (
-              <div key={m.zh} className="relative row-span-4 grid grid-rows-subgrid u-pr-2">
+              <div key={m.date ?? "current"} className="relative row-span-4 grid grid-rows-subgrid u-pr-2">
                 <span className={cn("self-center font-mono u-text-2.5 leading-none", m.tone === "now" ? "text-ab-brand" : "text-ab-fg-2")}>
                   {m.date ?? <L zh="当前版本" en="Current" />}
                 </span>

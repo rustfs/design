@@ -4,11 +4,11 @@ import type { Metadata } from "next"
 import { Icon } from "@/components/brand/icon"
 import { CodeBlock } from "@/components/site/code-block"
 import { Note, Page, PageFooter, PageHeader, Section, Table } from "@/components/site/page"
-import { isLocale, setLocale, t, type Locale } from "@/lib/i18n"
+import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "DESIGN.md 与 Skill" : "DESIGN.md and skill" }
+  return { title: isLocale(locale) ? tr(locale, "DESIGN.md 与 Skill", "DESIGN.md and skill") : "DESIGN.md and skill" }
 }
 
 export default async function AgentsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -17,6 +17,8 @@ export default async function AgentsPage({ params }: { params: Promise<{ locale:
   setLocale(locale)
   const design = readFileSync(join(process.cwd(), "DESIGN.md"), "utf8")
   const skill = readFileSync(join(process.cwd(), "skills/rustfs-brand/SKILL.md"), "utf8")
+  // The spec files quote the Chinese brand line. Other locales show that line in their own language only.
+  const preview = (text: string) => (locale === "zh" ? text : text.replace(/[\u3400-\u9fff「」]/g, "").replace(/\s*\(Chinese:\s*\)/g, "").replace(/\s+\/\s*(?=\n|$)/g, "").replace(/[ \t]{2,}/g, " "))
 
   return (
     <Page>
@@ -24,7 +26,6 @@ export default async function AgentsPage({ params }: { params: Promise<{ locale:
         path="s3://rustfs-brand/agents/"
         label="Resources · AI agents"
         title={t("DESIGN.md 与 Skill", "DESIGN.md and skill")}
-        subtitle={t("For AI agents", "面向 AI agent")}
         lede={t("供 AI agent 使用的设计规范与技能。", "The design spec and skill for AI agents.")}
         meta={[
           { k: "DESIGN.md", v: "alpha · lint 0 / 0" },
@@ -67,7 +68,7 @@ export default async function AgentsPage({ params }: { params: Promise<{ locale:
           <CodeBlock title={t("命令", "Commands")} lang="bash" code={`npx @google/design.md lint DESIGN.md\nnpx @google/design.md export --format css-tailwind DESIGN.md\nnpx @google/design.md export --format dtcg DESIGN.md`} />
           <CodeBlock title="AGENTS.md" lang="markdown" code={`## Design\n\nAll UI, marketing and visual work must follow DESIGN.md\n(RustFS design system). Use the tokens in tokens/tailwind.css;\ndo not introduce colours, radii or fonts outside it.`} />
         </div>
-        <CodeBlock title="DESIGN.md" lang="markdown" code={design} maxHeight={520} />
+        <CodeBlock title="DESIGN.md" lang="markdown" code={preview(design)} maxHeight={520} />
       </Section>
 
       <Section
@@ -103,12 +104,12 @@ export default async function AgentsPage({ params }: { params: Promise<{ locale:
           head={[t("示例请求", "Example request"), t("Skill 的处理方式", "What the skill does")]}
           rows={[
             [t("「给 1.0.2 发布做一张公众号头图和分享图」", "“Make a WeChat cover and share image for the 1.0.2 release”"), t("按规格出两张 PNG", "Two PNGs at spec")],
-            ["“Design a 1080×1080 post announcing S3 Tables preview”", t("标注 Preview 并注明来源", "Labels Preview, cites the source")],
+            [t("「做一张 1080×1080 的帖子，宣布 S3 Tables 预览」", "“Design a 1080×1080 post announcing S3 Tables preview”"), t("标注 Preview 并注明来源", "Labels Preview, cites the source")],
             [t("「把控制台的按钮和卡片改成品牌规范」", "“Bring the Console buttons and cards in line with the brand”"), t("引入 tailwind.css，去圆角与投影", "Imports tailwind.css, drops radii and shadows")],
-            ["“A slide comparing RustFS throughput before and after the release”", t("按比例绘制，标注示例数据", "To scale, sample data labelled")],
+            [t("「做一页幻灯片，对比发布前后的 RustFS 吞吐」", "“A slide comparing RustFS throughput before and after the release”"), t("按比例绘制，标注示例数据", "To scale, sample data labelled")],
           ]}
         />
-        <CodeBlock title="SKILL.md" lang="markdown" code={skill} maxHeight={420} />
+        <CodeBlock title="SKILL.md" lang="markdown" code={preview(skill)} maxHeight={420} />
         <Note>{t("规范更新后请重新下载。", "Download again when the guidelines change.")}</Note>
       </Section>
 

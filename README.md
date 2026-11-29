@@ -5,7 +5,7 @@
 
 # RustFS Design System
 
-The official RustFS brand and design guidelines: logo, colour, typography, graphics, icons, data visualisation, motion and voice, with editable templates for advertising, article covers, slides, web, video, social and print. Every page is bilingual (`/en/`, `/zh/`); English is the default.
+The official RustFS brand and design guidelines: logo, colour, typography, graphics, icons, data visualisation, motion and voice, with editable templates for advertising, article covers, slides, web, video, social and print. Every page is localised (`/en/`, `/zh/`, `/fr/`, `/de/`, `/ja/`, `/pt/`, `/es/`); English is the default. `pt` is Portuguese with Brazilian usage. A page renders only its own language.
 
 **Website:** https://design.rustfs.com · **Agent spec:** [`DESIGN.md`](DESIGN.md) (Google design.md format) · **Agent skill:** [`rustfs-brand`](skills/rustfs-brand/SKILL.md)
 

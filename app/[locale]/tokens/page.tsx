@@ -4,10 +4,13 @@ import type { Metadata } from "next"
 import { Icon } from "@/components/brand/icon"
 import { CodeBlock } from "@/components/site/code-block"
 import { Note, Page, PageFooter, PageHeader, Section, Sub, Table } from "@/components/site/page"
-import { isLocale, setLocale, t, type Locale } from "@/lib/i18n"
+import { isLocale, setLocale, t, tr, type Locale } from "@/lib/i18n"
 import { motion, semantic, space, typography } from "@/lib/tokens"
 
-export const metadata: Metadata = { title: "Design Tokens" }
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  return { title: isLocale(locale) ? tr(locale, "设计令牌", "Design tokens") : "Design tokens" }
+}
 
 const read = (f: string) => readFileSync(join(process.cwd(), "tokens", f), "utf8")
 
@@ -26,8 +29,7 @@ export default async function TokensPage({ params }: { params: Promise<{ locale:
       <PageHeader
         path="s3://rustfs-brand/tokens/"
         label="Resources · Design tokens"
-        title="Design Tokens"
-        subtitle={t("设计令牌", "Design tokens")}
+        title={t("设计令牌", "Design tokens")}
         lede={t("品牌在代码中的唯一来源，生成 Tailwind v4 主题与 CSS 变量。", "The single source in code, generating a Tailwind v4 theme and CSS variables.")}
         meta={[
           { k: t("格式", "Format"), v: "W3C DTCG" },

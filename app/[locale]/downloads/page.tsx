@@ -4,12 +4,12 @@ import type { Metadata } from "next"
 import { Icon } from "@/components/brand/icon"
 import { AppIcon, BrandSymbol, Wordmark } from "@/components/brand/logo"
 import { Note, Page, PageFooter, PageHeader, Prose, Section } from "@/components/site/page"
-import { isLocale, setLocale, t, type Locale } from "@/lib/i18n"
+import { fill, isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "资源下载" : "Downloads" }
+  return { title: isLocale(locale) ? tr(locale, "资源下载", "Downloads") : "Downloads" }
 }
 
 type Asset = { name: string; zh: string; en: string; bg: string; preview: React.ReactNode; files: { label: string; href: string }[] }
@@ -37,7 +37,6 @@ export default async function DownloadsPage({ params }: { params: Promise<{ loca
         path="s3://rustfs-brand/downloads/"
         label="Resources · Downloads"
         title={t("资源下载", "Downloads")}
-        subtitle={t("Downloads", "资源下载")}
         lede={t("官方文件。使用前请阅读使用条款。", "Official files. Read the terms of use first.")}
         meta={[
           { k: t("格式", "Formats"), v: "SVG · PNG · ICO · CSS · JSON" },
@@ -70,7 +69,7 @@ export default async function DownloadsPage({ params }: { params: Promise<{ loca
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {a.files.map((f) => (
-                    <a key={f.href} href={f.href} download aria-label={t(`下载 ${a.name} ${f.label}`, `Download ${a.name} ${f.label}`)} className="inline-flex h-11 items-center gap-1.5 border border-strong px-2.5 font-mono text-[11px] transition-colors hover:border-foreground hover:bg-surface">
+                    <a key={f.href} href={f.href} download aria-label={fill(t("下载 {name} {label}", "Download {name} {label}"), { name: a.name, label: f.label })} className="inline-flex h-11 items-center gap-1.5 border border-strong px-2.5 font-mono text-[11px] transition-colors hover:border-foreground hover:bg-surface">
                       <Icon name="download" className="size-3.5" />
                       {f.label}
                     </a>

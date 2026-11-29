@@ -1,7 +1,6 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react"
-import { L } from "@/components/artboard/l"
 import { Icon } from "@/components/brand/icon"
 import { Wordmark } from "@/components/brand/logo"
 import { useLocale, useT } from "@/components/site/locale-provider"
@@ -153,23 +152,34 @@ export function HealBanner() {
                 <Wordmark className="ab-logo u-h-5.5" />
               </div>
               <div className="grid justify-items-start u-gap-4">
-                <h3 className="ab-head u-text-9 leading-none [&_[data-l=zh]]:leading-[1.16]">
+                <h3 className={`ab-head u-text-9 leading-none ${locale === "zh" || locale === "ja" ? "leading-[1.16]" : ""}`}>
                   <span className="block" style={reveal(2)}>
-                    <L zh="丢盘，" en="Lose drives." />
+                    {t("丢盘，", "Lose drives.")}
                   </span>
                   <span className="block" style={reveal(3)}>
-                    <L zh={<>不丢数据{mark}。</>} en={<>Keep data.{mark}</>} />
+                    {locale === "zh" || locale === "ja" ? (
+                      <>
+                        {t("不丢数据", "Keep data")}
+                        {mark}
+                        {"。"}
+                      </>
+                    ) : (
+                      <>
+                        {t("不丢数据。", "Keep data.")}
+                        {mark}
+                      </>
+                    )}
                   </span>
                 </h3>
                 <span className="inline-flex u-h-11 w-max items-center u-gap-2 bg-ab-data u-px-3.5 font-sans u-text-4.5 leading-none font-semibold whitespace-nowrap text-ab-on-data" style={reveal(5)}>
-                  <L zh="下载 RustFS" en="Download RustFS" />
+                  {t("下载 RustFS", "Download RustFS")}
                   <Icon name="arrow-right" strokeWidth={2} className="size-[1.15em]" />
                 </span>
               </div>
               <p className="grid grid-cols-[auto_1fr] gap-x-[0.45em] u-text-3.75 leading-[1.35] text-ab-fg-2" style={reveal(5, 80)}>
                 <span className="font-semibold">1</span>
                 <span>
-                  <L zh="EC 4+2 配置下，任意两块盘离线时数据仍可读取。" en="With EC 4+2, data stays readable with any two drives offline." />
+                  {t("EC 4+2 配置下，任意两块盘离线时数据仍可读取。", "With EC 4+2, data stays readable with any two drives offline.")}
                 </span>
               </p>
             </div>

@@ -29,15 +29,28 @@ export default async function Overview({ params }: { params: Promise<{ locale: s
           <div className="@container relative z-10 order-2 grid gap-7 self-end md:order-none md:col-start-1 md:row-start-2">
             <WriteWordmark className="h-auto w-full max-w-[560px] text-white" />
             <h1 className="font-display text-[clamp(26px,8.8cqi,52px)] leading-[1.16] font-extrabold">
-              {locale === "zh" ? (
-                <>
-                  AI 时代的基建，
-                  <br />
-                  从每一个字节算起。
-                  <span className="mt-[0.5em] block text-[max(14px,0.5em)] leading-[1.2] tracking-[-0.01em] text-blue-400 [font-stretch:125%]">AI infrastructure,<br />accounted for byte by byte.</span>
-                </>
+              {locale === "zh" || locale === "ja" ? (
+                <span className="block leading-[1.16]">
+                  {t("AI 时代的基建，\n从每一个字节算起。", "AI infrastructure,\naccounted for\nbyte by byte.")
+                    .split("\n")
+                    .map((line, index) => (
+                      <span key={index}>
+                        {index > 0 && <br />}
+                        {line}
+                      </span>
+                    ))}
+                </span>
               ) : (
-                <span className="block leading-[1.04] tracking-[-0.02em] [font-stretch:125%]">AI infrastructure,<br />accounted for<br />byte by byte.</span>
+                <span className="block leading-[1.04] tracking-[-0.02em] [font-stretch:125%]">
+                  {t("AI 时代的基建，\n从每一个字节算起。", "AI infrastructure,\naccounted for\nbyte by byte.")
+                    .split("\n")
+                    .map((line, index) => (
+                      <span key={index}>
+                        {index > 0 && <br />}
+                        {line}
+                      </span>
+                    ))}
+                </span>
               )}
             </h1>
             <nav aria-label={t("常用资源", "Quick access")} className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-sm font-medium sm:gap-x-5">
@@ -60,17 +73,18 @@ export default async function Overview({ params }: { params: Promise<{ locale: s
           <div className="grid items-start gap-x-14 gap-y-10 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             <div className="grid gap-7">
               <p className="font-display text-[clamp(24px,2.6vw,36px)] leading-[1.18] font-extrabold">
-                {locale === "zh" ? (
+                {locale === "zh" || locale === "ja" ? (
                   <>
-                    Rust 让每一块内存都有主人。
+                    {t("Rust 让每一块内存都有主人。", "Rust gives every value an owner.")}
                     <br />
-                    RustFS 让 AI 时代的基建，
+                    {t("RustFS 让 AI 时代的基建，", "RustFS accounts for AI infrastructure")}
                     <br />
-                    <em className="text-brand not-italic">从每一个字节算起</em>。
+                    <em className="text-brand not-italic">{t("从每一个字节算起", "byte by byte")}</em>
+                    {locale === "zh" || locale === "ja" ? "。" : ""}
                   </>
                 ) : (
                   <span className="text-[1.15em] leading-[1.1] tracking-[-0.02em] [font-stretch:112%]">
-                    Rust gives every value an owner. RustFS accounts for AI infrastructure <em className="text-brand not-italic">byte by byte</em>.
+                    {t("Rust 让每一块内存都有主人。", "Rust gives every value an owner.")} {t("RustFS 让 AI 时代的基建，", "RustFS accounts for AI infrastructure")} <em className="text-brand not-italic">{t("从每一个字节算起", "byte by byte")}</em>.
                   </span>
                 )}
               </p>
@@ -108,8 +122,7 @@ export default async function Overview({ params }: { params: Promise<{ locale: s
             ].map((x) => (
               <div key={x.en} className="grid content-start gap-2.5 border-r border-b border-border p-5.5">
                 <h3 className="font-display text-2xl leading-[1.1] font-[750] tracking-[-0.01em] [font-stretch:112%]">
-                  {locale === "zh" ? x.zh : x.en}
-                  <small className="mt-1.5 block font-mono text-[11px] leading-normal font-medium tracking-[0.06em] text-faint uppercase [font-stretch:100%]">{locale === "zh" ? x.en : x.zh}</small>
+                  {t(x.zh, x.en)}
                 </h3>
                 <p className="text-sm leading-[1.65] text-subtle">{x.d}</p>
                 <span className="font-mono text-xs leading-normal text-muted-foreground">
@@ -130,28 +143,25 @@ export default async function Overview({ params }: { params: Promise<{ locale: s
           <div className="grid gap-4 md:grid-cols-2">
             <Principle
               title={t("结构可见", "Show the structure")}
-              sub={t("Show the structure", "结构可见")}
               body={t("用网格、分片与标注组织画面，图形取自纠删码的真实结构。", "Grids, shards and labels organise every layout; graphics come from real erasure coding.")}
             >
               <ShardMatrix className="absolute inset-6 h-[calc(100%-48px)] w-[calc(100%-48px)]" cols={12} rows={5} k={4} m={2} seed={3} gap={0.25} />
             </Principle>
             <Principle
               title={t("精确胜过响亮", "Exact over loud")}
-              sub={t("Exact over loud", "精确胜过响亮")}
               body={t("用带单位与日期的真实数字代替形容词。", "Real numbers with units and dates replace adjectives.")}
             >
               <div className="grid w-full max-w-90 gap-1.5">
-                <span className="text-[13px] text-faint line-through decoration-parity">Blazing-fast, world-class</span>
+                <span className="text-[13px] text-faint line-through decoration-parity">{t("极致高速，世界一流", "Blazing-fast, world-class")}</span>
                 <span className="font-display text-[clamp(28px,14cqi,48px)] leading-none font-extrabold tracking-[-0.02em] num [font-stretch:125%]">15,154,618</span>
                 <span className="flex justify-between border-t border-strong pt-2 font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
-                  <span>Docker pulls</span>
+                  <span>{t("Docker 拉取", "Docker pulls")}</span>
                   <span>2026-10-14</span>
                 </span>
               </div>
             </Principle>
             <Principle
               title={t("蓝色承载，橙色校验", "Blue carries, Oxide checks")}
-              sub={t("Blue carries, Oxide checks", "蓝色承载，橙色校验")}
               body={t("Signal Blue 承载信息；Oxide 只标记校验与唯一焦点。", "Signal Blue carries the message; Oxide marks parity and one focal point.")}
             >
               <div className="grid w-full max-w-95 gap-2.5">
@@ -169,7 +179,6 @@ export default async function Overview({ params }: { params: Promise<{ locale: s
             </Principle>
             <Principle
               title={t("方正、平直、可预期", "Square, flat, predictable")}
-              sub={t("Square, flat, predictable", "方正、平直、可预期")}
               body={t("直角、1px 线，无投影与光晕；动效步进，不回弹。", "Square corners and 1px rules, no shadows or glows; motion steps, never bounces.")}
             >
               <div className="flex flex-wrap items-end justify-center gap-3.5">
@@ -213,8 +222,8 @@ export default async function Overview({ params }: { params: Promise<{ locale: s
         >
           <div className="grid gap-3.5">
             {[
-              [["34,869", "GitHub stars"], ["2.7M+", t("全球实例", "Instances")], ["15.15M", "Docker pulls"], ["7,094", "Commits"]],
-              [["1.0.0", "GA · 2026-09-16"], ["1.0.1", t("当前稳定版", "Current release")], ["2.0", "Apache License"], ["S3", t("兼容 API · 见兼容性矩阵", "Compatible API · see matrix")]],
+              [["34,869", t("GitHub 星标", "GitHub stars")], ["2.7M+", t("全球实例", "Instances")], ["15.15M", t("Docker 拉取", "Docker pulls")], ["7,094", t("提交", "Commits")]],
+              [["1.0.0", t("正式版 · 2026-09-16", "GA · 2026-09-16")], ["1.0.1", t("当前稳定版", "Current release")], ["2.0", "Apache License"], ["S3", t("兼容 API · 见兼容性矩阵", "Compatible API · see matrix")]],
             ].map((row, i) => (
               <div key={i} className="grid grid-cols-2 border-t border-foreground md:grid-cols-4">
                 {row.map(([v, l], j) => (
@@ -235,7 +244,7 @@ export default async function Overview({ params }: { params: Promise<{ locale: s
           title={t("指南结构", "Structure")}
         >
           <div className="grid gap-4">
-            <h3 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">{t("指南 Guidelines", "Guidelines")}</h3>
+            <h3 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">{t("指南", "Guidelines")}</h3>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <CardLink href={href(locale, "logo")} k="logo/" title={t("标志", "Logo")}>{t("字标、符号与组合", "Wordmark, symbol, lockups")}</CardLink>
               <CardLink href={href(locale, "color")} k="color/" title={t("色彩", "Color")}>{t("色阶、状态色与对比度", "Scales, status, contrast")}</CardLink>
@@ -249,7 +258,7 @@ export default async function Overview({ params }: { params: Promise<{ locale: s
             </div>
           </div>
           <div className="grid gap-4">
-            <h3 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">{t("模板 Templates", "Templates")}</h3>
+            <h3 className="font-mono text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase">{t("模板", "Templates")}</h3>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <CardLink href={href(locale, "ads")} k="ads/" title={t("广告投放", "Advertising")}>{t("展示、信息流与户外", "Display, feed, outdoor")}</CardLink>
               <CardLink href={href(locale, "covers")} k="covers/" title={t("文章封面", "Article covers")}>{t("OG、公众号与社区", "OG, WeChat, communities")}</CardLink>
@@ -279,13 +288,13 @@ export default async function Overview({ params }: { params: Promise<{ locale: s
   )
 }
 
-function Principle({ title, sub, body, children }: { title: React.ReactNode; sub: React.ReactNode; body: React.ReactNode; children: React.ReactNode }) {
+function Principle({ title, body, children }: { title: React.ReactNode; body: React.ReactNode; children: React.ReactNode }) {
   return (
     <article className="grid min-w-0 grid-rows-[200px_auto] border border-border">
       <div className="@container relative grid place-items-center overflow-hidden border-b border-border bg-surface p-6">{children}</div>
       <div className="grid gap-2 p-5.5">
         <h3 className="flex flex-wrap items-baseline gap-2.5 text-[21px] font-semibold tracking-[-0.01em]">
-          {title} <small className="font-mono text-xs font-normal text-muted-foreground">{sub}</small>
+          {title}
         </h3>
         <p className="max-w-[52ch] text-[15px] leading-[1.7] text-subtle">{body}</p>
       </div>

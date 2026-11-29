@@ -5,11 +5,11 @@ import { ShardMatrix, type MatrixOptions } from "@/components/brand/matrix"
 import { Stripe } from "@/components/brand/stripe"
 import { MatrixPlayground } from "@/components/site/matrix-playground"
 import { DoDont, Note, Page, PageFooter, PageHeader, Prose, Section, Spec, Sub, Table } from "@/components/site/page"
-import { isLocale, setLocale, t, type Locale } from "@/lib/i18n"
+import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "图形语言" : "Graphics" }
+  return { title: isLocale(locale) ? tr(locale, "图形语言", "Graphics") : "Graphics" }
 }
 
 const INK_VARS = "[--mx-data:#0062FF] [--mx-parity:#FF5E14] [--mx-empty:rgba(255,255,255,0.16)]"
@@ -27,7 +27,6 @@ export default async function GraphicsPage({ params }: { params: Promise<{ local
         path="s3://rustfs-brand/graphics/"
         label="Guidelines · Graphics"
         title={t("图形语言", "Graphics")}
-        subtitle={t("Graphics", "图形语言")}
         lede={t("条带签名与分片矩阵是仅有的两种品牌图形，均取自纠删码的真实结构。", "The stripe signature and the shard matrix are the only brand graphics, both taken from real erasure coding.")}
         meta={[
           { k: t("图形", "Graphics"), v: t("条带签名 · 分片矩阵", "Stripe · Shard matrix") },

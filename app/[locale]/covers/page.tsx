@@ -6,11 +6,11 @@ import { Wordmark } from "@/components/brand/logo"
 import { ShardMatrix } from "@/components/brand/matrix"
 import { Stripe } from "@/components/brand/stripe"
 import { DoDont, Page, PageFooter, PageHeader, Section, Table } from "@/components/site/page"
-import { isLocale, setLocale, t } from "@/lib/i18n"
+import { isLocale, setLocale, t, tr } from "@/lib/i18n"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "文章封面" : "Article covers" }
+  return { title: isLocale(locale) ? tr(locale, "文章封面", "Article covers") : "Article covers" }
 }
 
 const Arrow = ({ className }: { className?: string }) => (
@@ -29,7 +29,6 @@ export default async function CoversPage({ params }: { params: Promise<{ locale:
         path="s3://rustfs-brand/covers/"
         label="Templates · Article covers"
         title={t("文章封面", "Article covers")}
-        subtitle={t("Article covers", "文章封面")}
         lede={t(
           "博客、公众号、技术社区与 Newsletter 封面共用一套骨架；换标题即得新封面，底色区分栏目。",
           "Blog, WeChat, community and newsletter covers share one skeleton: change the title for a new cover; the surface marks the series.",
@@ -37,7 +36,7 @@ export default async function CoversPage({ params }: { params: Promise<{ locale:
         meta={[
           { k: t("模板", "Templates"), v: "15" },
           { k: t("底色", "Surfaces"), v: "Ink / Paper / White / Signal" },
-          { k: t("语言", "Languages"), v: "中 / EN" },
+          { k: t("语言", "Languages"), v: t("随页面语言", "Follows the page language") },
           { k: t("导出", "Export"), v: "PNG @2x" },
         ]}
       />
@@ -324,11 +323,11 @@ export default async function CoversPage({ params }: { params: Promise<{ locale:
             <div className="ab-frame right-[calc(34%+var(--m))]">
               <div className="ab-row">
                 <Wordmark className="ab-logo u-h-7" />
-                <span className="ab-label u-text-4">版本发布</span>
+                <span className="ab-label u-text-4"><L zh="版本发布" en="Release" /></span>
               </div>
               <div>
-                <h3 className="ab-zh u-text-15.5 leading-[1.1]">RustFS 1.0 正式发布</h3>
-                <p className="ab-body u-mt-3 u-text-5">生产可用 · 兼容 S3 · Apache 2.0</p>
+                <h3 className="ab-zh u-text-15.5 leading-[1.1]"><L zh="RustFS 1.0 正式发布" en="RustFS 1.0 is out" /></h3>
+                <p className="ab-body u-mt-3 u-text-5"><L zh="生产可用 · 兼容 S3 · Apache 2.0" en="Production-ready · S3 compatible · Apache 2.0" /></p>
               </div>
             </div>
           </Template>
@@ -342,7 +341,7 @@ export default async function CoversPage({ params }: { params: Promise<{ locale:
               </div>
               <div>
                 <div className="ab-display u-text-34 leading-[0.8] tracking-[-0.04em]">1.0</div>
-                <div className="ab-zh u-mt-5 u-text-8.5">正式发布</div>
+                <div className="ab-zh u-mt-5 u-text-8.5"><L zh="正式发布" en="Now released" /></div>
               </div>
             </div>
           </Template>
@@ -353,25 +352,25 @@ export default async function CoversPage({ params }: { params: Promise<{ locale:
             <div className="ab-frame">
               <div className="flex items-center u-gap-5">
                 <Wordmark className="ab-logo u-h-6.5" />
-                <span className="ab-label u-text-4">存储原理 · 系列</span>
+                <span className="ab-label u-text-4"><L zh="存储原理 · 系列" en="How storage works · series" /></span>
               </div>
-              <h3 className="ab-zh u-text-13 leading-[1.16]">坏了两块盘，<br />数据为什么还在</h3>
+              <h3 className="ab-zh u-text-13 leading-[1.16]"><L zh={<>坏了两块盘，<br />数据为什么还在</>} en={<>Two drives down.<br />Why is the data still here?</>} /></h3>
             </div>
           </Template>
 
           {/* 12 · WeChat live */}
           <Template span={6} title={t("公众号 · 直播预告", "WeChat · livestream")} spec="900 × 383" w={900} h={383} themes={["ink", "signal", "paper"]} langs={["zh"]} tags={["wechat"]} file="wechat-live">
             <div className="ab-frame right-[calc(34%+var(--m)+var(--u)*6)]">
-              <span className="ab-label inline-flex items-center u-gap-2 u-text-4"><i className="block u-size-3 bg-ab-accent" />直播预告</span>
-              <h3 className="ab-zh u-text-11.5 leading-[1.16]">RustFS 1.0<br />架构解读</h3>
+              <span className="ab-label inline-flex items-center u-gap-2 u-text-4"><i className="block u-size-3 bg-ab-accent" /><L zh="直播预告" en="Livestream" /></span>
+              <h3 className="ab-zh u-text-11.5 leading-[1.16]"><L zh={<>RustFS 1.0<br />架构解读</>} en={<>Inside<br />RustFS 1.0</>} /></h3>
             </div>
             <div className="absolute top-(--m) right-(--m) bottom-(--m) grid w-[34%] content-end u-gap-4 border-l border-ab-line u-pl-6">
               <Wordmark className="ab-logo u-h-6.5" />
               <div>
                 <b className="block ab-num u-text-15 leading-[0.9]">10.22</b>
-                <span className="font-mono u-text-3.5 leading-tight tracking-[0.08em] text-ab-muted">周四</span>
+                <span className="font-mono u-text-3.5 leading-tight tracking-[0.08em] text-ab-muted"><L zh="周四" en="Thu" /></span>
               </div>
-              <span className="ab-label u-text-4"><b>20:00</b> 北京时间</span>
+              <span className="ab-label u-text-4"><b>20:00</b> <L zh="北京时间" en="Beijing time" /></span>
             </div>
           </Template>
 
@@ -380,21 +379,21 @@ export default async function CoversPage({ params }: { params: Promise<{ locale:
             <div className="ab-frame">
               <div className="ab-row">
                 <Wordmark className="ab-logo" />
-                <span className="ab-label">迁移指南 · <b>15 分钟</b></span>
+                <span className="ab-label"><L zh="迁移指南 · " en="Migration guide · " /><b><L zh="15 分钟" en="15 min" /></b></span>
               </div>
-              <h3 className="ab-zh u-text-8.5 leading-[1.18] max-w-[11em]">从 MinIO 迁移到 RustFS：一份技术指南</h3>
+              <h3 className="ab-zh u-text-8.5 leading-[1.18] max-w-[11em]"><L zh="从 MinIO 迁移到 RustFS：一份技术指南" en="A technical guide to migrating from MinIO to RustFS" /></h3>
               <div className="grid grid-cols-[1fr_1.4fr_1fr] items-center border-t border-ab-line u-pt-4">
                 <div className="grid u-gap-1.5 border border-ab-line u-p-2.5">
                   <span className="font-mono u-text-2 text-ab-muted">FROM</span>
                   <b className="u-text-3.5 font-semibold">MinIO</b>
-                  <span className="font-mono u-text-2 text-ab-muted">现有部署</span>
+                  <span className="font-mono u-text-2 text-ab-muted"><L zh="现有部署" en="Current deploy" /></span>
                 </div>
                 <div className="grid justify-items-center u-gap-1.25 u-px-2">
-                  <span className="font-mono u-text-2 font-medium tracking-[0.08em] text-ab-fg-2">S3 API 不变</span>
+                  <span className="font-mono u-text-2 font-medium tracking-[0.08em] text-ab-fg-2"><L zh="S3 API 不变" en="S3 API unchanged" /></span>
                   <div className="grid u-h-1.5 w-full grid-cols-12 u-gap-0.5">
                     {Array.from({ length: 12 }, (_, i) => <i key={i} className={(i + 1) % 6 === 0 || (i + 2) % 6 === 0 ? "bg-ab-parity" : "bg-ab-data"} />)}
                   </div>
-                  <span className="font-mono u-text-2 font-medium tracking-[0.08em] text-ab-fg-2">SDK · CLI · 应用代码</span>
+                  <span className="font-mono u-text-2 font-medium tracking-[0.08em] text-ab-fg-2"><L zh="SDK · CLI · 应用代码" en="SDK · CLI · app code" /></span>
                 </div>
                 <div className="grid u-gap-1.5 border border-transparent bg-ab-data u-p-2.5 text-ab-on-data">
                   <span className="font-mono u-text-2 opacity-80">TO</span>
@@ -420,7 +419,7 @@ export default async function CoversPage({ params }: { params: Promise<{ locale:
             </div>
             <div className="ab-frame right-[calc(var(--u)*90+var(--m))]">
               <Wordmark className="ab-logo" />
-              <h3 className="ab-head u-text-7.5">Binary replacement: a simple way to migrate from MinIO to RustFS</h3>
+              <h3 className="ab-head u-text-7.5"><L zh="替换二进制：从 MinIO 迁移到 RustFS 的简单方法" en="Binary replacement: a simple way to migrate from MinIO to RustFS" /></h3>
             </div>
           </Template>
 
@@ -473,15 +472,15 @@ export default async function CoversPage({ params }: { params: Promise<{ locale:
           </DoDont>
           <DoDont kind="dont" bodyClassName="p-0 min-h-55 bg-black" caption={t("无关插画、系统字体、缺少字标。", "Unrelated art, system font, no wordmark.")}>
             <div className="absolute inset-0 bg-[repeating-linear-gradient(115deg,transparent_0_6px,rgba(255,0,0,.55)_6px_7px),repeating-linear-gradient(35deg,transparent_0_9px,rgba(255,0,0,.4)_9px_10px)]" />
-            <span className="relative p-6 font-[Arial,Helvetica,sans-serif] text-[30px] leading-tight font-bold text-white">RustFS Weekly</span>
+            <span className="relative p-6 font-[Arial,Helvetica,sans-serif] text-[30px] leading-tight font-bold text-white">{t("RustFS 周刊", "RustFS Weekly")}</span>
           </DoDont>
           <DoDont kind="do" on="paper" bodyClassName="place-items-start content-center gap-2" caption={t("一个标签、一个标题，左对齐。", "One label, one title, left-aligned.")}>
-            <span className="font-mono text-[11px] leading-none tracking-[0.08em] text-neutral-600">ENGINEERING · 12 MIN</span>
-            <span className="max-w-[14em] font-display text-[26px] leading-[1.1] font-[750] text-neutral-950 [font-stretch:112%]">How erasure coding keeps your data whole</span>
+            <span className="font-mono text-[11px] leading-none tracking-[0.08em] text-neutral-600">{t("工程 · 12 分钟", "ENGINEERING · 12 MIN")}</span>
+            <span className="max-w-[14em] font-display text-[26px] leading-[1.1] font-[750] text-neutral-950 [font-stretch:112%]">{t("纠删码如何保住数据", "How erasure coding keeps your data whole")}</span>
           </DoDont>
           <DoDont kind="dont" on="paper" bodyClassName="content-center gap-1.5 text-center" caption={t("居中、多标签、表情、发光与夸张口号。", "Centring, many tags, emoji, glows, superlatives.")}>
-            <span className="font-mono text-xs leading-none font-semibold text-oxide-500">🔥 NEW!! 必看</span>
-            <span className="font-display text-[26px] leading-[1.1] font-extrabold text-blue-500 [font-stretch:125%] [text-shadow:0_4px_18px_rgba(0,98,255,.6)]">THE FASTEST STORAGE EVER</span>
+            <span className="font-mono text-xs leading-none font-semibold text-oxide-500">{t("🔥 NEW!! 必看", "🔥 NEW!! MUST READ")}</span>
+            <span className="font-display text-[26px] leading-[1.1] font-extrabold text-blue-500 [font-stretch:125%] [text-shadow:0_4px_18px_rgba(0,98,255,.6)]">{t("史上最快的存储", "THE FASTEST STORAGE EVER")}</span>
             <span className="font-mono text-xs leading-none text-oxide-500">#AI #Cloud #Rust #S3 #Storage</span>
           </DoDont>
         </div>

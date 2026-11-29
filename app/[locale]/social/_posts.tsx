@@ -570,16 +570,14 @@ export function StoryLive() {
 export function XhsCover() {
   return (
     <div className="ab-frame">
-      <Head label={<>教程 · <b>附命令</b></>} />
+      <Head label={<><L zh="教程 · " en="Tutorial · " /><b><L zh="附命令" en="with commands" /></b></>} />
       <h3 className="m-0 grid">
         <span className="flex items-end u-gap-4">
           <span className="ab-num u-text-36 leading-[0.74] tracking-[-0.05em] text-ab-brand">3</span>
-          <span className="ab-zh u-text-11 leading-none">条命令，</span>
+          <span className="ab-zh u-text-11 leading-none"><L zh="条命令，" en="commands," /></span>
         </span>
         <span className="ab-zh u-mt-4 u-text-11 leading-[1.2]">
-          在本机跑起
-          <br />
-          RustFS
+          <L zh={<>在本机跑起<br />RustFS</>} en={<>Run RustFS<br />locally</>} />
         </span>
       </h3>
       <div className="grid u-gap-4">
@@ -591,10 +589,10 @@ export function XhsCover() {
             {"\n"}{"    "}-v $(pwd)/data:/data -v $(pwd)/logs:/logs \
             {"\n"}{"    "}rustfs/rustfs:latest
             {"\n\n"}<span className="dim"># S3 API  </span><span className="ok">http://localhost:9000</span>
-            {"\n"}<span className="dim"># 控制台  </span><span className="ok">http://localhost:9001</span>
+            {"\n"}<span className="dim"># <L zh="控制台" en="Console" />  </span><span className="ok">http://localhost:9001</span>
           </pre>
         </div>
-        <span className="ab-url u-text-3">完整步骤：docs.rustfs.com</span>
+        <span className="ab-url u-text-3"><L zh="完整步骤：docs.rustfs.com" en="Full steps: docs.rustfs.com" /></span>
       </div>
     </div>
   )
@@ -607,14 +605,10 @@ export function MomentsPoster() {
       <Wordmark className="ab-logo u-h-5.5" />
       <div className="grid u-gap-6">
         <h3 className="ab-zh m-0 u-text-9 leading-[1.22]">
-          AI 时代的基建，
-          <br />
-          从每一个字节算起。
+          <L zh={<>AI 时代的基建，<br />从每一个字节算起。</>} en={<>AI infrastructure,<br />accounted for byte by byte.</>} />
         </h3>
         <p className="ab-body m-0 u-text-4.25 leading-[1.6]">
-          以 Rust 构建的分布式对象存储。
-          <br />
-          兼容 S3 · Apache 2.0 开源 · 自托管
+          <L zh={<>以 Rust 构建的分布式对象存储。<br />兼容 S3 · Apache 2.0 开源 · 自托管</>} en={<>Distributed object storage, built in Rust.<br />S3 compatible · Apache 2.0 · self-hosted</>} />
         </p>
       </div>
       <ShardMatrix className="!h-[calc(var(--u)*54)] !w-full" cols={6} rows={8} k={4} m={2} seed={3} missing={3} gap={0.2} fit="slice" />
@@ -623,9 +617,9 @@ export function MomentsPoster() {
           <QR value="https://rustfs.com" quiet={1} className="u-size-23 text-neutral-950" />
         </div>
         <div className="grid u-gap-2">
-          <b className="u-text-4.5 leading-tight font-semibold">长按识别二维码</b>
-          <span className="ab-url u-text-3.25">访问 rustfs.com</span>
-          <span className="font-mono u-text-2.5 text-ab-muted">1.0.0 正式版 · 2026-09-16 发布</span>
+          <b className="u-text-4.5 leading-tight font-semibold"><L zh="长按识别二维码" en="Scan the QR code" /></b>
+          <span className="ab-url u-text-3.25"><L zh="访问 rustfs.com" en="Visit rustfs.com" /></span>
+          <span className="font-mono u-text-2.5 text-ab-muted"><L zh="1.0.0 正式版 · 2026-09-16 发布" en="1.0.0 GA · released 2026-09-16" /></span>
         </div>
       </div>
     </div>

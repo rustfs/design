@@ -4,7 +4,7 @@ import { Wordmark } from "@/components/brand/logo"
 import { ShardMatrix } from "@/components/brand/matrix"
 import { Stripe } from "@/components/brand/stripe"
 import { DoDont, Note, Page, PageFooter, PageHeader, Prose, Section, Sub, Table } from "@/components/site/page"
-import { isLocale, setLocale, t } from "@/lib/i18n"
+import { isLocale, setLocale, t, tr } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { Deck } from "./_deck"
 import { Master } from "./_master"
@@ -13,7 +13,7 @@ import { PresentDeck } from "./_present"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "演示文稿" : "Slides" }
+  return { title: isLocale(locale) ? tr(locale, "演示文稿", "Slides") : "Slides" }
 }
 
 /** A small 16:9 slide for the Do & Don't specimens; type is sized in container units. */
@@ -46,13 +46,12 @@ export default async function SlidesPage({ params }: { params: Promise<{ locale:
         path="s3://rustfs-brand/slides/"
         label="Templates · Slides"
         title={t("演示文稿", "Slides")}
-        subtitle={t("Slides", "演示文稿")}
         lede={t("一个 16:9 母版与 18 个版式，用于技术演讲、销售演示与内部评审。", "One 16:9 master and eighteen layouts for talks, sales decks and internal reviews.")}
         meta={[
           { k: t("版式", "Layouts"), v: String(TOTAL) },
           { k: t("尺寸", "Size"), v: "1920 × 1080 · 16:9" },
           { k: t("底色", "Surfaces"), v: "Ink / Paper / White / Signal" },
-          { k: t("语言", "Languages"), v: "中 / EN" },
+          { k: t("语言", "Languages"), v: t("随页面语言", "Follows the page language") },
         ]}
       />
 
@@ -283,7 +282,7 @@ export default async function SlidesPage({ params }: { params: Promise<{ locale:
           <DoDont kind="do" on="surface" caption={t("数字带单位、来源与日期。", "Figures carry a unit, source and date.")}>
             <Mini className="grid content-end p-[6cqw]">
               <span className="font-display text-[15cqw] leading-[0.9] font-extrabold tracking-[-0.03em] tabular-nums [font-stretch:125%]">15.15M</span>
-              <span className="mt-[2cqw] font-mono text-[2.8cqw] leading-none font-medium tracking-[0.08em] text-neutral-600 uppercase">Docker pulls · 15,154,618</span>
+              <span className="mt-[2cqw] font-mono text-[2.8cqw] leading-none font-medium tracking-[0.08em] text-neutral-600 uppercase">{t("Docker 拉取 · 15,154,618", "Docker pulls · 15,154,618")}</span>
               <span className="mt-[5cqw] border-t border-neutral-200 pt-[2cqw] font-mono text-[2.4cqw] leading-none text-neutral-500">{t("数据来源：RustFS 官方网站。统计日期：2026-10-14。", "Source: the official RustFS website. As of 2026-10-14.")}</span>
             </Mini>
           </DoDont>

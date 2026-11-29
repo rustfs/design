@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react"
 import { Wordmark } from "@/components/brand/logo"
-import type { Locale } from "@/lib/i18n"
+import { getLocale, renderCopy, type Locale } from "@/lib/i18n"
 import { LOGO_PATHS } from "@/lib/logo-paths"
 import { cn } from "@/lib/utils"
 
@@ -14,15 +14,14 @@ export function Head({ label, logo = "ab-logo" }: { label: ReactNode; logo?: str
   )
 }
 
-/** A heading whose Chinese and English lines use their own display settings. */
+/** A heading set in the page locale. Japanese uses the Chinese metrics; Latin locales use the English metrics. */
 export function H({ zh, en, className, zhClass, enClass }: { zh: ReactNode; en: ReactNode; className?: string; zhClass?: string; enClass?: string }) {
+  const locale = getLocale()
+  const cjk = locale === "zh" || locale === "ja"
   return (
     <h3 className={cn("m-0", className)}>
-      <span data-l="zh" className={cn("ab-zh block", zhClass)}>
-        {zh}
-      </span>
-      <span data-l="en" className={cn("ab-head block", enClass)}>
-        {en}
+      <span data-l={locale} className={cn(cjk ? "ab-zh" : "ab-head", "block", cjk ? zhClass : enClass)}>
+        {renderCopy(locale, zh, en)}
       </span>
     </h3>
   )

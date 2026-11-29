@@ -5,13 +5,13 @@ import { Stripe } from "@/components/brand/stripe"
 import { DoDont, Note, Page, PageFooter, PageHeader, Section, Sub, Table } from "@/components/site/page"
 import { CopyChip } from "@/components/site/swatch"
 import { contrast, grade, oklchString, onColor, rgbString } from "@/lib/color"
-import { isLocale, setLocale, t, type Locale } from "@/lib/i18n"
+import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
 import { dataviz, scales, semantic, syntax } from "@/lib/tokens"
 import { cn } from "@/lib/utils"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "色彩" : "Color" }
+  return { title: isLocale(locale) ? tr(locale, "色彩", "Color") : "Color" }
 }
 
 const INK = "#0B0E14"
@@ -96,7 +96,6 @@ export default async function ColorPage({ params }: { params: Promise<{ locale: 
         path="s3://rustfs-brand/color/"
         label="Guidelines · Color"
         title={t("色彩", "Color")}
-        subtitle={t("Color", "色彩")}
         lede={t("Signal 承载数据，Oxide 标记校验，中性色承载一切。", "Signal carries the data, Oxide marks parity, neutrals carry the rest.")}
         meta={[
           { k: t("品牌色", "Brand"), v: "Signal #0062FF" },

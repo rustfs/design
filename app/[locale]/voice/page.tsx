@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
 import { DoDont, Note, Page, PageFooter, PageHeader, Section, Table } from "@/components/site/page"
-import { isLocale, setLocale, t, type Locale } from "@/lib/i18n"
+import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "语言与文案" : "Voice" }
+  return { title: isLocale(locale) ? tr(locale, "语言与文案", "Voice") : "Voice" }
 }
 
 export default async function VoicePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -18,11 +18,10 @@ export default async function VoicePage({ params }: { params: Promise<{ locale: 
         path="s3://rustfs-brand/voice/"
         label="Guidelines · Voice"
         title={t("语言与文案", "Voice")}
-        subtitle={t("Voice", "语言与文案")}
         lede={t("先结论，后依据；用事实代替形容词。", "Conclusion first, then evidence; facts instead of adjectives.")}
         meta={[
           { k: t("人称", "Person"), v: t("你 / 我们", "you / we") },
-          { k: t("语言", "Languages"), v: "中文 · English" },
+          { k: t("语言", "Languages"), v: t("中文、英语、法语、德语、日语、葡萄牙语、西班牙语", "Chinese, English, French, German, Japanese, Portuguese and Spanish") },
           { k: t("标准", "Standard"), v: t("可验证", "Verifiable") },
         ]}
       />
@@ -53,26 +52,26 @@ export default async function VoicePage({ params }: { params: Promise<{ locale: 
         />
       </Section>
 
-      <Section id="naming" tag="Terminology" title={t("术语表", "Terminology")} lede={<p>{t("中英文统一使用以下术语。", "Use these terms in both languages.")}</p>}>
+      <Section id="naming" tag="Terminology" title={t("术语表", "Terminology")} lede={<p>{t("各语言使用下表术语。产品名与 API 标识保持原文。", "Use these terms. Product names and API identifiers stay as written.")}</p>}>
         <Table
-          head={["中文", "English", t("说明", "Notes")]}
+          head={[t("术语", "Term"), t("说明", "Notes")]}
           rows={[
-            ["对象存储", "object storage", t("RustFS 的品类；不称作文件系统", "RustFS's category; never “file system”")],
-            ["存储桶", "bucket", "—"],
-            ["对象", "object", "—"],
-            ["纠删码", "erasure coding", t("缩写 EC，写作 EC 4+2", "Abbreviated EC, written EC 4+2")],
-            ["纠删集", "erasure set", "—"],
-            ["数据块 / 校验块", "data shard / parity shard", "—"],
-            ["存储池", "pool", t("扩容以池为单位", "Capacity grows by pools")],
-            ["位腐烂保护", "bitrot protection", "—"],
-            ["自愈 / 修复", "healing / heal", t("名词用「修复」，功能名用 Healing", "Use 修复 as the noun; Healing as the feature name")],
-            ["版本控制", "versioning", "—"],
-            ["对象锁定", "Object Lock (WORM)", t("功能名首字母大写", "Feature name capitalised")],
-            ["服务端加密", "server-side encryption (SSE)", "—"],
-            ["站点复制 / 存储桶复制", "site replication / bucket replication", "—"],
-            ["生命周期管理", "lifecycle management (ILM)", "—"],
-            ["分层存储", "tiering", "—"],
-            ["控制台", "Console", t("产品名 RustFS Console 不翻译", "Product name RustFS Console is not translated")],
+            [t("对象存储", "object storage"), t("RustFS 的品类；不称作文件系统", "RustFS's category; never “file system”")],
+            [t("存储桶", "bucket"), "—"],
+            [t("对象", "object"), "—"],
+            [t("纠删码", "erasure coding"), t("缩写 EC，写作 EC 4+2", "Abbreviated EC, written EC 4+2")],
+            [t("纠删集", "erasure set"), "—"],
+            [t("数据块 / 校验块", "data shard / parity shard"), "—"],
+            [t("存储池", "pool"), t("扩容以池为单位", "Capacity grows by pools")],
+            [t("位腐烂保护", "bitrot protection"), "—"],
+            [t("自愈 / 修复", "healing / heal"), t("名词用本语言的「修复」，功能名用 Healing", "Use the noun for repair; the feature name stays Healing")],
+            [t("版本控制", "versioning"), "—"],
+            [t("对象锁定", "Object Lock (WORM)"), t("功能名首字母大写", "Feature name capitalised")],
+            [t("服务端加密", "server-side encryption (SSE)"), "—"],
+            [t("站点复制 / 存储桶复制", "site replication / bucket replication"), "—"],
+            [t("生命周期管理", "lifecycle management (ILM)"), "—"],
+            [t("分层存储", "tiering"), "—"],
+            [t("控制台", "Console"), t("产品名 RustFS Console 不翻译", "Product name RustFS Console is not translated")],
           ]}
         />
       </Section>
@@ -123,7 +122,7 @@ export default async function VoicePage({ params }: { params: Promise<{ locale: 
             <p className="text-sm leading-relaxed"><b>{t("哎呀，出错了！", "Oops, something went wrong!")}</b><br />{t("非常抱歉，请稍后再试。", "We're so sorry. Please try again later.")}</p>
           </DoDont>
         </div>
-        <Note>{t("中英文意思相同，不逐字对应。", "Same meaning in both languages, never word for word.")}</Note>
+        <Note>{t("各语言意思相同，不逐字对应。", "Same meaning in every language, never word for word.")}</Note>
       </Section>
 
       <PageFooter slug="voice" />
