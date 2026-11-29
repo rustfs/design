@@ -27,6 +27,18 @@ const fmt = (name: ReactNode, group: ReactNode) => (
 )
 
 const S3_CALLS = ["PutObject", "GetObject", "ListObjectsV2", "DeleteObject", "CopyObject", "CreateMultipartUpload"]
+
+function withMark(line: string, supClass: string) {
+  const end = line.endsWith("。") ? "。" : line.endsWith(".") ? "." : ""
+  const body = end ? line.slice(0, -1) : line
+  return (
+    <>
+      {body}
+      <sup className={supClass}>1</sup>
+      {end}
+    </>
+  )
+}
 const AI_PREFIXES = ["datasets/", "checkpoints/", "embeddings/", "eval/", "logs/", "features/"]
 
 export default async function AdsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -155,9 +167,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
             <Spec on="ink" bodyClassName="place-items-stretch content-center" caption={t("上标数字 · 同一画面 · 不小于 9 px", "Superscript numeral · same artboard · 9 px minimum")}>
               <div className="grid w-full max-w-[440px] gap-5 justify-self-center">
                 <span className="font-display text-[clamp(26px,3vw,34px)] leading-[1.08] font-[750] text-balance text-white [font-stretch:112%]">
-                  {t("丢盘，不丢数据", "Lose drives. Keep data.")}
-                  <sup className="ml-0.5 font-sans text-[0.4em] font-semibold">1</sup>
-                  {(lang === "zh" || lang === "ja") && "。"}
+                  {withMark(t("丢盘，不丢数据。", "Lose drives. Keep data."), "ml-0.5 font-sans text-[0.4em] font-semibold")}
                 </span>
                 <div className="grid grid-cols-[1fr_auto] items-start gap-4 border-t border-white/15 pt-3">
                   <span className="grid grid-cols-[auto_1fr] gap-x-1.5 text-[12px] leading-snug text-neutral-300">
@@ -719,9 +729,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
           {/* 2 · footnoted claim */}
           <DoDont kind="do" on="paper" bodyClassName="place-items-start content-center gap-3" caption={t("有条件的表述加上标与脚注。", "Conditions get a superscript and footnote.")}>
             <span className="font-display text-[30px] leading-[1.05] font-[750] text-neutral-950 [font-stretch:112%]">
-              {t("丢盘，不丢数据", "Lose drives. Keep data.")}
-              <sup className="ml-0.5 font-sans text-[12px] font-semibold">1</sup>
-              {(lang === "zh" || lang === "ja") && "。"}
+              {withMark(t("丢盘，不丢数据。", "Lose drives. Keep data."), "ml-0.5 font-sans text-[12px] font-semibold")}
             </span>
             <span className="grid max-w-[34em] grid-cols-[auto_1fr] gap-x-1.5 text-[12px] leading-snug text-neutral-700">
               <b className="font-semibold">1</b>

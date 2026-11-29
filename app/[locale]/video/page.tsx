@@ -849,7 +849,6 @@ export default async function VideoPage({ params }: { params: Promise<{ locale: 
           <DoDont kind="do" on="surface" bodyClassName="p-0 min-h-55" caption={t("最多两行，Ink 底框。", "Two lines max, on an Ink box.")}>
             <div className="relative m-6 grid aspect-video w-[min(100%,380px)] content-end justify-items-center bg-neutral-800 pb-[7%]">
               <span className="bg-neutral-950/80 px-1.5 text-[13px] leading-[1.5] font-medium text-white">{t("每个对象被切成数据块和校验块", "Each object is split into data and parity shards")}</span>
-              <span className="bg-neutral-950/80 px-1.5 text-[11px] leading-[1.5] text-white">{t("每个对象被切成数据块和校验块", "Each object is split into data and parity shards")}</span>
             </div>
           </DoDont>
           <DoDont kind="dont" on="surface" bodyClassName="p-0 min-h-55" caption={t("三行长句、字太小、描边代替底框。", "Three long lines, tiny type, outlines.")}>

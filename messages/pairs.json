@@ -13643,5 +13643,95 @@
     "id": "93987ed49641e89",
     "zh": "Chino",
     "en": "Inglés"
+  },
+  {
+    "id": "14944be3a50c5597",
+    "zh": "按规则使对象过期，或转储到其他存储层。",
+    "en": "Expire objects or transition them to another tier by rule."
+  },
+  {
+    "id": "15b03a82e1786bbf",
+    "zh": "先把对象切成分片",
+    "en": "First, the object is cut into shards"
+  },
+  {
+    "id": "2805c3f1bd3550b8",
+    "zh": "存储桶复制与站点复制，在集群之间保持数据同步。",
+    "en": "Bucket and site replication keep data in step across clusters."
+  },
+  {
+    "id": "4c2484bb9e4f3473",
+    "zh": "日",
+    "en": "SUN"
+  },
+  {
+    "id": "4fd552e3fba9a7e0",
+    "zh": "Helm Chart",
+    "en": "Helm chart"
+  },
+  {
+    "id": "7a6d226d98a46194",
+    "zh": "任意两块盘损坏",
+    "en": "Any two drives can fail"
+  },
+  {
+    "id": "83e2e2f0c39ae13c",
+    "zh": "二",
+    "en": "TUE"
+  },
+  {
+    "id": "ad53a986d9982de",
+    "zh": "保留对象的历史版本；以 WORM 方式锁定，满足留存要求。",
+    "en": "Keep every version; lock objects as WORM to meet retention rules."
+  },
+  {
+    "id": "b98cfa4768a1eacd",
+    "zh": "五",
+    "en": "FRI"
+  },
+  {
+    "id": "bd239312d0da9df7",
+    "zh": "对象切分为数据块与校验块；不超过校验块数量的盘故障时，对象仍可读取。",
+    "en": "Objects are split into data and parity shards; they stay readable while failures stay within the parity count."
+  },
+  {
+    "id": "bf61e05cfc95883d",
+    "zh": "六",
+    "en": "SAT"
+  },
+  {
+    "id": "cd569e084c88f4d0",
+    "zh": "四",
+    "en": "THU"
+  },
+  {
+    "id": "cf386744a73cbc79",
+    "zh": "三",
+    "en": "WED"
+  },
+  {
+    "id": "dd898400eb42f44e",
+    "zh": "坏了两块盘，\n数据为什么还在？",
+    "en": "Two drives fail. Why is the data still there?"
+  },
+  {
+    "id": "e3b86b0aefc52f00",
+    "zh": "一",
+    "en": "MON"
+  },
+  {
+    "id": "f6eaf19735f6e220",
+    "zh": "换盘之后，分片自动重建",
+    "en": "New drives, rebuilt shards"
+  },
+  {
+    "id": "f71405ad288c07c1",
+    "zh": "「做一张 1080×1080 的帖子，宣布 S3 Tables 预览」",
+    "en": "“Design a 1080×1080 post announcing S3 Tables preview”"
+  },
+  {
+    "id": "70c7316820bd12c8",
+    "zh": "「做一页幻灯片，对比发布前后的 RustFS 吞吐」",
+    "en": "“A slide comparing RustFS throughput before and after the release”"
   }
 ]
