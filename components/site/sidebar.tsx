@@ -9,6 +9,7 @@ import { Wordmark } from "@/components/brand/logo"
 import { Icon } from "@/components/brand/icon"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Modal } from "./modal"
+import { LANGUAGE_NAMES, locales } from "@/lib/pair-key"
 import { NAV, SITE } from "@/lib/nav"
 import { cn } from "@/lib/utils"
 import { useLocale, useT } from "./locale-provider"
@@ -77,10 +78,13 @@ function LangMenu() {
       <DropdownMenuTrigger ref={trigger} className={ICON_BTN} aria-label={t("语言", "Language")} title={t("语言", "Language")}>
         <Icon name="globe" className="size-4" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className={MENU} onCloseAutoFocus={(event) => { event.preventDefault(); trigger.current?.focus({ preventScroll: true }) }}>
+      <DropdownMenuContent align="end" className="w-48 border border-border shadow-overlay ring-0" onCloseAutoFocus={(event) => { event.preventDefault(); trigger.current?.focus({ preventScroll: true }) }}>
         <DropdownMenuRadioGroup value={locale} onValueChange={go}>
-          <DropdownMenuRadioItem value="en" lang="en">English</DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="zh" lang="zh-CN">中文</DropdownMenuRadioItem>
+          {locales.map((item) => (
+            <DropdownMenuRadioItem key={item} value={item}>
+              {LANGUAGE_NAMES[locale][item]}
+            </DropdownMenuRadioItem>
+          ))}
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -100,19 +104,20 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const locale = useLocale()
   const { slug } = useRoute()
   const [query, setQuery] = useState("")
-  const groups = NAV.map((group) => ({ ...group, items: group.items.filter((item) => `${item.zh} ${item.en} ${item.slug}`.toLowerCase().includes(query.trim().toLowerCase())) })).filter((group) => group.items.length)
+  const t = useT()
+  const groups = NAV.map((group) => ({ ...group, items: group.items.filter((item) => `${item.zh} ${item.en} ${t(item.zh, item.en)} ${item.slug}`.toLowerCase().includes(query.trim().toLowerCase())) })).filter((group) => group.items.length)
   return (
-    <nav className="grid gap-5" aria-label={locale === "zh" ? "目录" : "Contents"}>
+    <nav className="grid gap-5" aria-label={t("目录", "Contents")}>
       <label className="relative">
-        <span className="sr-only">{locale === "zh" ? "查找页面" : "Find a page"}</span>
+        <span className="sr-only">{t("查找页面", "Find a page")}</span>
         <Icon name="search" className="pointer-events-none absolute top-3.5 left-3 size-4 text-muted-foreground" />
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={locale === "zh" ? "查找页面…" : "Find a page…"} className="h-11 w-full border border-border bg-surface pr-3 pl-9 text-sm placeholder:text-muted-foreground" />
+        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("查找页面…", "Find a page…")} className="h-11 w-full border border-border bg-surface pr-3 pl-9 text-sm placeholder:text-muted-foreground" />
       </label>
-      {!groups.length && <div className="grid gap-2 text-sm text-muted-foreground"><p>{locale === "zh" ? "没有匹配的页面" : "No matching pages"}</p><button type="button" className="min-h-11 text-left text-link" onClick={() => setQuery("")}>{locale === "zh" ? "清空搜索" : "Clear search"}</button></div>}
+      {!groups.length && <div className="grid gap-2 text-sm text-muted-foreground"><p>{t("没有匹配的页面", "No matching pages")}</p><button type="button" className="min-h-11 text-left text-link" onClick={() => setQuery("")}>{t("清空搜索", "Clear search")}</button></div>}
       {groups.map((g) => (
         <div key={g.en} className="grid gap-0.5">
           <div className="pb-2 font-mono text-[11px] leading-none tracking-[0.08em] text-faint uppercase">
-            {locale === "zh" ? `${g.zh} ${g.en}` : g.en}
+            {t(g.zh, g.en)}
           </div>
           {g.items.map((it) => {
             const active = slug === it.slug
@@ -128,7 +133,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
                 )}
               >
                 <span className={cn("size-1.5 justify-self-center outline outline-1 -outline-offset-1 outline-strong transition-colors duration-(--duration-fast) [transition-timing-function:steps(2)] group-hover:bg-brand/50 group-hover:outline-brand", active && "bg-brand outline-brand group-hover:bg-brand")} />
-                <span>{locale === "zh" ? it.zh : it.en}</span>
+                <span>{t(it.zh, it.en)}</span>
                 <span className={cn("font-mono text-[11px] text-faint", active && "text-brand")}>{it.key}</span>
               </Link>
             )
@@ -141,6 +146,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 
 function SideContent({ onNavigate, showControls = true }: { onNavigate?: () => void; showControls?: boolean }) {
   const locale = useLocale()
+  const t = useT()
   return (
     <>
       <div className="grid gap-2.5">
@@ -151,7 +157,7 @@ function SideContent({ onNavigate, showControls = true }: { onNavigate?: () => v
           {showControls && <Controls />}
         </div>
         <span className="flex items-center gap-2 font-mono text-[11px] leading-none tracking-[0.08em] whitespace-nowrap text-muted-foreground uppercase">
-          <b className="font-medium text-foreground">Design System</b>
+          <b className="font-medium text-foreground">{t("设计系统", "Design System")}</b>
           <Stripe className="text-[7px]" />
           <span>v{SITE.version}</span>
         </span>

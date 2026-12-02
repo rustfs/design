@@ -3,6 +3,7 @@
 import { present } from "@/components/artboard/present"
 import { Icon } from "@/components/brand/icon"
 import { useT } from "@/components/site/locale-provider"
+import { fill } from "@/lib/pair-key"
 
 const pad = (n: number) => String(n).padStart(2, "0")
 
@@ -19,7 +20,7 @@ export function PresentDeck({ group = "deck", count }: { group?: string; count: 
       <div className="grid gap-4">
         <div className="grid gap-2">
           <span className="font-mono text-[11px] leading-none font-medium tracking-[0.08em] text-brand uppercase">Deck · {count}</span>
-          <p className="text-[clamp(20px,2.2vw,26px)] leading-tight font-semibold tracking-[-0.01em]">{t(`全屏演示全部 ${count} 页`, `Present all ${count} slides full screen`)}</p>
+          <p className="text-[clamp(20px,2.2vw,26px)] leading-tight font-semibold tracking-[-0.01em]">{fill(t("全屏演示全部 {count} 页", "Present all {count} slides full screen"), { count })}</p>
           <p className="max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
             {t("← → 或空格翻页 · Esc 退出", "← → or Space to move · Esc to exit")}
           </p>
@@ -30,7 +31,7 @@ export function PresentDeck({ group = "deck", count }: { group?: string; count: 
               key={i}
               type="button"
               onClick={() => run(i)}
-              aria-label={t(`从第 ${i + 1} 页开始演示`, `Present from slide ${i + 1}`)}
+              aria-label={fill(t("从第 {n} 页开始演示", "Present from slide {n}"), { n: i + 1 })}
               className="grid h-8 w-9 place-items-center border border-strong font-mono text-[11px] leading-none text-muted-foreground transition-colors duration-(--duration-fast) ease-standard hover:border-brand hover:bg-brand hover:text-white"
             >
               {pad(i + 1)}

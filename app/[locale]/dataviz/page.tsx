@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
 import { DoDont, Note, Page, PageFooter, PageHeader, Section, Spec, Table } from "@/components/site/page"
-import { isLocale, setLocale, t, type Locale } from "@/lib/i18n"
+import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
 import { dataviz } from "@/lib/tokens"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "数据可视化" : "Data visualisation" }
+  return { title: isLocale(locale) ? tr(locale, "数据可视化", "Data visualisation") : "Data visualisation" }
 }
 
 const AXIS = "var(--muted-foreground)"
@@ -24,7 +24,6 @@ export default async function DatavizPage({ params }: { params: Promise<{ locale
         path="s3://rustfs-brand/dataviz/"
         label="Guidelines · Data visualisation"
         title={t("数据可视化", "Data visualisation")}
-        subtitle={t("Data visualisation", "数据可视化")}
         lede={t("按比例绘制，注明单位与来源，三秒内看出结论。", "Drawn to scale, with units and a source, readable in three seconds.")}
         meta={[
           { k: t("主色", "Series 1"), v: "Signal #0062FF" },

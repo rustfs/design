@@ -7,7 +7,7 @@ import { LiveMatrix } from "@/components/brand/matrix-live"
 import { ShardMatrix } from "@/components/brand/matrix"
 import { Stripe } from "@/components/brand/stripe"
 import type { IconName } from "@/lib/icons"
-import { t } from "@/lib/i18n"
+import { getLocale, t } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 /* Desktop artboards are 1440 × 900 (1u = 9px); phone artboards 390 × 844 (1u = 3.9px).
@@ -62,7 +62,7 @@ function DeskNav({ active }: { active?: number }) {
         ))}
       </div>
       <div className="ml-auto flex items-center u-gap-3 u-text-1.75">
-        <span className="font-mono u-text-1.5 text-ab-muted">中 / EN</span>
+        <span className="font-mono u-text-1.5 text-ab-muted">{getLocale().toUpperCase()}</span>
         <span className="flex items-center u-gap-0.5 text-ab-fg-2">
           GitHub <Icon name="arrow-up-right" className="u-size-1.75" />
         </span>
@@ -794,7 +794,7 @@ export function PageSectionTemplates() {
           <span className="ml-auto flex items-center u-gap-3 u-text-1.75 text-ab-fg-2">
             <span className="flex u-h-3.75 items-center border border-ab-line u-px-1.25 font-mono u-text-1.25">v1.0.1</span>
             <span>
-              中 / EN
+              {getLocale().toUpperCase()}
             </span>
             <span className="flex items-center u-gap-0.5">
               GitHub <Icon name="arrow-up-right" className="u-size-1.75" />

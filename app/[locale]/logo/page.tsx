@@ -2,12 +2,12 @@ import type { Metadata } from "next"
 import { AppIcon, BrandSymbol, Wordmark } from "@/components/brand/logo"
 import { Stripe } from "@/components/brand/stripe"
 import { CardLink, DoDont, Note, Page, PageFooter, PageHeader, Prose, Section, Spec, Sub, Table } from "@/components/site/page"
-import { href, isLocale, setLocale, t, type Locale } from "@/lib/i18n"
+import { href, isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
 import { LETTERS, LOGO_PATHS, WORDMARK_VIEWBOX } from "@/lib/logo-paths"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "标志" : "Logo" }
+  return { title: isLocale(locale) ? tr(locale, "标志", "Logo") : "Logo" }
 }
 
 export default async function LogoPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -21,7 +21,6 @@ export default async function LogoPage({ params }: { params: Promise<{ locale: s
         path="s3://rustfs-brand/logo/"
         label="Guidelines · Logo"
         title={t("标志", "Logo")}
-        subtitle={t("Logo", "标志")}
         lede={t("定制字标与「流向 S」符号。任何场合须使用官方源文件。", "A custom wordmark and the Flow S symbol. Always use the official files.")}
         meta={[
           { k: t("主标志", "Primary"), v: t("字标", "Wordmark") },
@@ -166,7 +165,7 @@ export default async function LogoPage({ params }: { params: Promise<{ locale: s
           <Spec on="white" bodyClassName="min-h-56" caption={t("字标 + 口号 · 间距 H", "Wordmark + line · H apart")}>
             <div className="grid gap-[44px]">
               <Wordmark className="h-11 w-auto text-blue-500" />
-              <span className="font-mono text-[13px] leading-none font-medium tracking-[0.12em] text-neutral-950 uppercase">AI infrastructure, accounted for byte by byte.</span>
+              <span className="font-mono text-[13px] leading-none font-medium tracking-[0.12em] text-neutral-950 uppercase">{t("AI 时代的基建，从每一个字节算起。", "AI infrastructure, accounted for byte by byte.")}</span>
             </div>
           </Spec>
           <Spec on="white" bodyClassName="min-h-56" caption={t("产品组合 · 分隔线两侧 ½H", "Product lockup · ½H around the rule")}>

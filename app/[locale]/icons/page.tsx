@@ -2,12 +2,12 @@ import type { Metadata } from "next"
 import { Icon } from "@/components/brand/icon"
 import { IconBrowser } from "@/components/site/icon-browser"
 import { DoDont, Page, PageFooter, PageHeader, Section, Spec, Table } from "@/components/site/page"
-import { isLocale, setLocale, t, type Locale } from "@/lib/i18n"
+import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
 import { ICONS } from "@/lib/icons"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "图标" : "Icons" }
+  return { title: isLocale(locale) ? tr(locale, "图标", "Icons") : "Icons" }
 }
 
 export default async function IconsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -22,7 +22,6 @@ export default async function IconsPage({ params }: { params: Promise<{ locale: 
         path="s3://rustfs-brand/icons/"
         label="Guidelines · Icons"
         title={t("图标", "Icons")}
-        subtitle={t("Icons", "图标")}
         lede={t("24px 网格、1.5px 线宽、直角端点。", "24px grid, 1.5px strokes, square ends.")}
         meta={[
           { k: t("数量", "Icons"), v: String(count) },

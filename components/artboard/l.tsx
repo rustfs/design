@@ -1,11 +1,8 @@
 import type { ReactNode } from "react"
+import { getLocale, renderCopy } from "@/lib/i18n"
 
-/** Bilingual copy inside an artboard. Both languages render; the artboard's language toggle shows one. */
+/** Artboard copy for the page locale only. The other language is not rendered. */
 export function L({ zh, en }: { zh: ReactNode; en: ReactNode }) {
-  return (
-    <>
-      <span data-l="zh">{zh}</span>
-      <span data-l="en">{en}</span>
-    </>
-  )
+  const locale = getLocale()
+  return <span data-l={locale}>{renderCopy(locale, zh, en)}</span>
 }

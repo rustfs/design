@@ -4,6 +4,7 @@ import { useId, useMemo, useState } from "react"
 import { ShardMatrix, type MatrixOptions } from "@/components/brand/matrix"
 import { cn } from "@/lib/utils"
 import { CopyButton } from "./copy-button"
+import { fill } from "@/lib/pair-key"
 import { useT } from "./locale-provider"
 
 type Surface = "ink" | "paper" | "signal"
@@ -99,7 +100,7 @@ export function MatrixPlayground() {
         <p className="text-xs leading-relaxed text-muted-foreground">
           {o.dead > o.m
             ? t("故障盘数量超过校验块数量时，数据将无法重建。", "With more failed drives than parity shards, data can no longer be rebuilt.")
-            : t(`EC ${o.k}+${o.m}：任意 ${o.m} 块盘离线时数据仍可读取。`, `EC ${o.k}+${o.m}: data stays readable with any ${o.m} drives offline.`)}
+            : fill(t("EC {k}+{m}：任意 {m} 块盘离线时数据仍可读取。", "EC {k}+{m}: data stays readable with any {m} drives offline."), { k: o.k, m: o.m })}
         </p>
       </div>
     </div>

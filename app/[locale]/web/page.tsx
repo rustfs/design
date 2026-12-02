@@ -7,7 +7,7 @@ import { ShardMatrix } from "@/components/brand/matrix"
 import { Stripe } from "@/components/brand/stripe"
 import { CodeBlock } from "@/components/site/code-block"
 import { DoDont, Page, PageFooter, PageHeader, Section, Spec, Sub, Table } from "@/components/site/page"
-import { isLocale, setLocale, t } from "@/lib/i18n"
+import { isLocale, setLocale, t, tr } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { PageSectionTemplates } from "./_artboards"
 import { AnnouncementDemo, ChecksDemo, CommandBar, HealDemo, InputsDemo, NavDemo, OverlayDemo, QuotaDemo, SelectDemo, SkeletonDemo, TabsDemo, ToastDemo } from "./_demos"
@@ -70,7 +70,7 @@ import {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "网站与组件" : "Web & UI" }
+  return { title: isLocale(locale) ? tr(locale, "网站与组件", "Web & UI") : "Web & UI" }
 }
 
 const INSTALL = "curl -O https://rustfs.com/install_rustfs.sh && bash install_rustfs.sh"
@@ -121,9 +121,8 @@ export default async function WebPage({ params }: { params: Promise<{ locale: st
       <MotionStyles />
       <PageHeader
         path="s3://rustfs-brand/web/"
-        label={t("Guidelines · 网站与组件", "Guidelines · Web & UI")}
+        label="Guidelines · Web & UI"
         title={t("网站与组件", "Web & UI")}
-        subtitle={t("Web & UI", "网站与组件")}
         lede={t(
           "官网、文档站与控制台的界面标准。引入 tokens/tailwind.css，shadcn/ui 项目即可切换为 RustFS 品牌。",
           "The interface standard for the RustFS site, docs and Console. Import tokens/tailwind.css and any shadcn/ui project takes on the brand.",
@@ -1056,22 +1055,22 @@ export default async function WebPage({ params }: { params: Promise<{ locale: st
           <DoDont kind="dont" bodyClassName="flex flex-wrap content-center gap-2.5" caption={t("彩色胶囊与圆点，对比度不足。", "Coloured pills and dots; weak contrast.")}>
             <span className="inline-flex h-6 items-center gap-1.5 rounded-[999px] bg-[#D1FAE5] px-3 text-xs font-medium text-[#34D399]">
               <i className="size-1.5 rounded-[999px] bg-[#34D399]" />
-              Online
+              {t("在线", "Online")}
             </span>
-            <span className="inline-flex h-6 items-center rounded-[999px] bg-[#FEF3C7] px-3 text-xs font-medium text-[#FBBF24]">Degraded</span>
-            <span className="inline-flex h-6 items-center rounded-[999px] bg-[#FEE2E2] px-3 text-xs font-medium text-[#F87171]">Offline</span>
+            <span className="inline-flex h-6 items-center rounded-[999px] bg-[#FEF3C7] px-3 text-xs font-medium text-[#FBBF24]">{t("降级", "Degraded")}</span>
+            <span className="inline-flex h-6 items-center rounded-[999px] bg-[#FEE2E2] px-3 text-xs font-medium text-[#F87171]">{t("离线", "Offline")}</span>
           </DoDont>
 
           <DoDont kind="do" on="ink" bodyClassName="p-0 min-h-52" caption={t("平涂底色，图形来自产品结构。", "Flat colour; graphics from product structure.")}>
             <div className="absolute inset-0 [--mx-data:#0062FF] [--mx-empty:rgba(255,255,255,0.14)] [--mx-parity:#FF5E14]">
               <ShardMatrix className="absolute inset-y-5 right-5 !h-auto !w-[40%]" cols={8} rows={6} k={7} m={1} seed={9} mode="tone" fade="bl" fit="right" />
-              <span className="absolute bottom-6 left-6 max-w-[13em] font-display text-[22px] leading-[1.04] font-extrabold text-white [font-stretch:125%]">AI infrastructure, accounted for byte by byte.</span>
+              <span className="absolute bottom-6 left-6 max-w-[13em] font-display text-[22px] leading-[1.04] font-extrabold text-white [font-stretch:125%]">{t("AI 时代的基建，从每一个字节算起。", "AI infrastructure, accounted for byte by byte.")}</span>
             </div>
           </DoDont>
           <DoDont kind="dont" bodyClassName="p-0 min-h-52" caption={t("渐变底、发光与模糊光斑。", "Gradient backgrounds, glows and blurred blobs.")}>
             <div className="absolute inset-0 bg-[linear-gradient(135deg,#3B0A75,#0062FF_55%,#00C2FF)]" />
             <div className="absolute top-6 right-8 size-28 rounded-[999px] bg-[#FF5EDB] opacity-70 blur-2xl" />
-            <span className="absolute bottom-6 left-6 max-w-[13em] font-display text-[22px] leading-[1.04] font-extrabold text-white [text-shadow:0_0_24px_rgba(255,255,255,.7)]">AI infrastructure, accounted for byte by byte.</span>
+            <span className="absolute bottom-6 left-6 max-w-[13em] font-display text-[22px] leading-[1.04] font-extrabold text-white [text-shadow:0_0_24px_rgba(255,255,255,.7)]">{t("AI 时代的基建，从每一个字节算起。", "AI infrastructure, accounted for byte by byte.")}</span>
           </DoDont>
 
           <DoDont kind="do" bodyClassName="place-items-start content-center gap-1.5" caption={t("文字用 foreground / subtle / muted-foreground，均 ≥ 4.5:1。", "Text in foreground, subtle or muted-foreground; ≥ 4.5:1.")}>

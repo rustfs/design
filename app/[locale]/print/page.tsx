@@ -8,12 +8,12 @@ import { QR } from "@/components/brand/qr"
 import { Stripe } from "@/components/brand/stripe"
 import { CodeBlock } from "@/components/site/code-block"
 import { DoDont, Note, Page, PageFooter, PageHeader, Section, Spec, Sub, Table } from "@/components/site/page"
-import { isLocale, setLocale, t } from "@/lib/i18n"
+import { fill, isLocale, setLocale, t, tr } from "@/lib/i18n"
 import { Figure, GuideBox, GuideLine, GuideTag, GuideZone, InkCard, phys, PrintTemplate, SignArrow } from "./_parts"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "印刷与活动" : "Print & events" }
+  return { title: isLocale(locale) ? tr(locale, "印刷与活动", "Print & events") : "Print & events" }
 }
 
 const URL = "https://rustfs.com"
@@ -50,7 +50,6 @@ export default async function PrintPage({ params }: { params: Promise<{ locale: 
         path="s3://rustfs-brand/print/"
         label="Templates · Print & events"
         title={t("印刷与活动", "Print & events")}
-        subtitle={t("Print & events", "印刷与活动")}
         lede={t(
           "文具、周边与活动物料的版式。画板仅供审阅，印刷文件须另行制作。",
           "Layouts for stationery, merchandise and events. Artboards are for review; print files are prepared separately.",
@@ -58,7 +57,7 @@ export default async function PrintPage({ params }: { params: Promise<{ locale: 
         meta={[
           { k: t("模板", "Templates"), v: "21" },
           { k: t("底色", "Surfaces"), v: "Ink / Paper / White / Signal" },
-          { k: t("语言", "Languages"), v: "中 / EN" },
+          { k: t("语言", "Languages"), v: t("随页面语言", "Follows the page language") },
           { k: t("生产文件", "Production"), v: t("300 dpi · 3 mm 出血 · PDF/X-4", "300 dpi · 3 mm bleed · PDF/X-4") },
         ]}
       />
@@ -464,7 +463,7 @@ export default async function PrintPage({ params }: { params: Promise<{ locale: 
               <div className="text-[15px] leading-snug font-semibold">{t("邮件签名 · HTML 实样", "Email signature · live HTML")}</div>
               <div className="font-mono text-xs leading-snug text-muted-foreground">{t("表格布局 · 内联样式 · 600px 以内", "Table layout · inline styles · within 600px")}</div>
             </div>
-            <Spec on="white" bodyClassName="place-items-stretch content-start gap-5 text-left" caption={t("示例数据 · Sample data", "Sample data · 示例数据")} aside={t("图标须为托管的 PNG", "Icon must be a hosted PNG")}>
+            <Spec on="white" bodyClassName="place-items-stretch content-start gap-5 text-left" caption={t("示例数据", "Sample data")} aside={t("图标须为托管的 PNG", "Icon must be a hosted PNG")}>
               <div className="grid gap-2" aria-hidden="true">
                 <i className="block h-2 w-[86%] bg-neutral-100" />
                 <i className="block h-2 w-[72%] bg-neutral-100" />
@@ -724,7 +723,7 @@ export default async function PrintPage({ params }: { params: Promise<{ locale: 
             <PrintTemplate
               key={b.id}
               span={4}
-              title={t(`胸牌 · ${b.zh}`, `Badge · ${b.en}`)}
+              title={fill(t("胸牌 · {role}", "Badge · {role}"), { role: t(b.zh, b.en) })}
               spec="100 × 140 mm · 1000 × 1400 · 10 px/mm"
               w={1000}
               h={1400}
@@ -887,7 +886,7 @@ export default async function PrintPage({ params }: { params: Promise<{ locale: 
                   <li key={n} className="grid grid-cols-[calc(var(--u)*12)_1fr] items-baseline border-b border-ab-line u-py-2">
                     <span className="font-mono u-text-1.75 text-ab-muted">HH:MM</span>
                     <span className="grid u-gap-0.5">
-                      <b className="u-text-2.25 leading-tight font-semibold"><L zh={`议题标题 ${n}`} en={`Talk title ${n}`} /></b>
+                      <b className="u-text-2.25 leading-tight font-semibold">{fill(t("议题标题 {n}", "Talk title {n}"), { n })}</b>
                       <span className="u-text-1.75 leading-tight text-ab-fg-2"><L zh="演讲者姓名 · 公司" en="Speaker name · Company" /></span>
                     </span>
                   </li>

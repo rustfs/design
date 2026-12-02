@@ -7,14 +7,14 @@ import { BrandSymbol, Wordmark } from "@/components/brand/logo"
 import { ShardMatrix } from "@/components/brand/matrix"
 import { QR } from "@/components/brand/qr"
 import { DoDont, Page, PageFooter, PageHeader, Prose, Section, Sub, Table } from "@/components/site/page"
-import { getLocale, isLocale, setLocale, t } from "@/lib/i18n"
+import { getLocale, isLocale, setLocale, t, tr } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { SafeAreas } from "./_safe"
 import { StingPlayer } from "./_sting"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "视频首尾帧" : "Video" }
+  return { title: isLocale(locale) ? tr(locale, "视频首尾帧", "Video") : "Video" }
 }
 
 /* 16:9 content frame: 10u left and right, 7u top and bottom (108 × 76 px at 1080p), inside the 90% title-safe area. */
@@ -141,12 +141,10 @@ function ThumbBili() {
       <div className="absolute top-(--m) right-[calc(var(--u)*36+var(--m)*2)] bottom-[16%] left-(--m) flex flex-col justify-between">
         <div className="flex items-center u-gap-4">
           <Wordmark className="ab-logo u-h-6" />
-          <span className="ab-label u-text-4">迁移指南</span>
+          <span className="ab-label u-text-4"><L zh="迁移指南" en="Migration guide" /></span>
         </div>
         <h3 className="ab-zh u-text-13 leading-[1.12]">
-          从 MinIO
-          <br />
-          迁移到 RustFS
+          <L zh={<>从 MinIO<br />迁移到 RustFS</>} en={<>From MinIO<br />to RustFS</>} />
         </h3>
       </div>
     </>
@@ -185,7 +183,6 @@ export default async function VideoPage({ params }: { params: Promise<{ locale: 
         path="s3://rustfs-brand/video/"
         label="Templates · Video"
         title={t("视频首尾帧", "Video")}
-        subtitle={t("Video", "视频首尾帧")}
         lede={t("片头片尾、画面图形与缩略图：文字在标题安全区内，动效只用写入与修复。", "Stings, frames and thumbnails: text stays title-safe, and motion uses only write and heal.")}
         meta={[
           { k: t("模板", "Templates"), v: "14" },
@@ -457,8 +454,7 @@ export default async function VideoPage({ params }: { params: Promise<{ locale: 
                 </div>
               </div>
               <div className="absolute inset-x-0 bottom-(--m) grid justify-items-center text-center">
-                <span className="bg-neutral-950/80 px-[0.5em] py-[0.1em] u-text-4.5 leading-[1.45] font-medium text-white">每个对象被切成数据块和校验块</span>
-                <span className="bg-neutral-950/80 px-[0.5em] py-[0.12em] u-text-3.5 leading-[1.45] text-white">Each object becomes data and parity shards</span>
+                <span className="bg-neutral-950/80 px-[0.5em] py-[0.1em] u-text-4.5 leading-[1.45] font-medium text-white"><L zh="每个对象被切成数据块和校验块" en="Each object is split into data and parity shards" /></span>
               </div>
               <div aria-hidden="true" className="no-export">
                 <span className={cn(TAG, "right-[calc(var(--u)*10)] bottom-[calc(var(--m)+var(--u)*7.5)]")}>
@@ -662,7 +658,7 @@ export default async function VideoPage({ params }: { params: Promise<{ locale: 
             <Template span={6} title={t("Bilibili 封面", "Bilibili cover")} spec={t("1146 × 717 · 中文", "1146 × 717 · Chinese")} w={1146} h={717} themes={["ink", "signal", "paper"]} langs={["zh"]} tags={["thumb"]} file="bilibili-cover" note={t("底部约 15% 不放文字；第三方产品只写名称，不用其标志。", "No text in the bottom 15%; name third-party products, never show their logos.")}>
               <ThumbBili />
               <Zone toggle className="inset-x-0 bottom-0 h-[15%]">
-                播放量 · 弹幕 · 时长
+                <L zh="播放量 · 弹幕 · 时长" en="Views · comments · duration" />
               </Zone>
             </Template>
 
@@ -852,8 +848,7 @@ export default async function VideoPage({ params }: { params: Promise<{ locale: 
 
           <DoDont kind="do" on="surface" bodyClassName="p-0 min-h-55" caption={t("最多两行，Ink 底框。", "Two lines max, on an Ink box.")}>
             <div className="relative m-6 grid aspect-video w-[min(100%,380px)] content-end justify-items-center bg-neutral-800 pb-[7%]">
-              <span className="bg-neutral-950/80 px-1.5 text-[13px] leading-[1.5] font-medium text-white">每个对象被切成数据块和校验块</span>
-              <span className="bg-neutral-950/80 px-1.5 text-[11px] leading-[1.5] text-white">Each object becomes data and parity shards</span>
+              <span className="bg-neutral-950/80 px-1.5 text-[13px] leading-[1.5] font-medium text-white">{t("每个对象被切成数据块和校验块", "Each object is split into data and parity shards")}</span>
             </div>
           </DoDont>
           <DoDont kind="dont" on="surface" bodyClassName="p-0 min-h-55" caption={t("三行长句、字太小、描边代替底框。", "Three long lines, tiny type, outlines.")}>

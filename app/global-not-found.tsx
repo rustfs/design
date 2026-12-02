@@ -30,12 +30,20 @@ export default function GlobalNotFound() {
             <div className="grid max-w-[44ch] gap-3">
               <code className="w-fit !bg-transparent !p-0 font-mono text-sm text-blue-400">NoSuchKey</code>
               <p className="text-lg leading-relaxed text-neutral-300">The specified key does not exist.</p>
-              <p className="text-lg leading-relaxed text-neutral-300">请求的页面不存在。</p>
             </div>
           </div>
           <nav className="flex flex-wrap gap-2 font-mono text-xs" aria-label="Language">
-            <Link href="/en/" className="border border-white/25 px-3 py-2 transition-colors hover:border-white">Back to the guidelines</Link>
-            <Link href="/zh/" className="border border-white/25 px-3 py-2 transition-colors hover:border-white">返回中文首页</Link>
+            {[
+              ["/en/", "English"],
+              ["/zh/", "Chinese"],
+              ["/fr/", "French"],
+              ["/de/", "German"],
+              ["/ja/", "Japanese"],
+              ["/pt/", "Portuguese"],
+              ["/es/", "Spanish"],
+            ].map(([href, name]) => (
+              <Link key={href} href={href} className="border border-white/25 px-3 py-2 transition-colors hover:border-white">{name}</Link>
+            ))}
           </nav>
         </main>
       </body>

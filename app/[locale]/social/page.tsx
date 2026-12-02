@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 import { Template, TemplateGrid } from "@/components/artboard/template"
 import { Wordmark } from "@/components/brand/logo"
 import { DoDont, Page, PageFooter, PageHeader, Section, Table } from "@/components/site/page"
-import { isLocale, setLocale, t, type Locale } from "@/lib/i18n"
+import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import {
   Carousel1,
@@ -29,7 +29,7 @@ import { AvatarImg, Mini } from "./_shared"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "社交媒体" : "Social" }
+  return { title: isLocale(locale) ? tr(locale, "社交媒体", "Social") : "Social" }
 }
 
 const ALT = {
@@ -128,7 +128,6 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
         path="s3://rustfs-brand/social/"
         label="Templates · Social"
         title={t("社交媒体", "Social")}
-        subtitle={t("Social", "社交媒体")}
         lede={t(
           "各平台的账号素材与帖子模板：账号一眼可辨，一帖一事，信息流尺寸下仍须清晰。",
           "Profile assets and post templates for every channel: recognisable at a glance, one message per post, legible at feed size.",
@@ -136,7 +135,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
         meta={[
           { k: t("模板", "Templates"), v: "23" },
           { k: t("底色", "Surfaces"), v: "Ink / Paper / White / Signal" },
-          { k: t("语言", "Languages"), v: "中 / EN" },
+          { k: t("语言", "Languages"), v: t("随页面语言", "Follows the page language") },
           { k: t("导出", "Export"), v: "PNG @2x" },
         ]}
       />
@@ -266,7 +265,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
             <Mini w={1080} h={1350} width={320} theme="paper" lang={lang} label={t("320px · 轮播第 1 页", "320px · carousel slide 1")}>
               <Carousel1 />
             </Mini>
-            <Mini w={1080} h={1440} width={180} theme="paper" lang="zh" label={t("180px · 小红书双列", "180px · Xiaohongshu feed")}>
+            <Mini w={1080} h={1440} width={180} theme="paper" lang={lang} label={t("180px · 小红书双列", "180px · Xiaohongshu feed")}>
               <XhsCover />
             </Mini>
           </div>
@@ -374,7 +373,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
                   <Num n={4} />
                   {t("替代文本", "Alt text")}
                 </span>
-                <p className="m-0 text-[13px] leading-relaxed text-subtle">{lang === "zh" ? ALT.zh : ALT.en}</p>
+                <p className="m-0 text-[13px] leading-relaxed text-subtle">{t(ALT.zh, ALT.en)}</p>
               </div>
             </div>
             <figcaption className="grid gap-1 border-t border-border px-3.5 py-2.5 font-mono text-xs leading-normal text-muted-foreground">
@@ -486,7 +485,7 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
           <DoDont kind="do" bodyClassName="place-items-stretch content-center" caption={t("写明类型、全部文字与图形。", "Image type, every word, the graphic.")}>
             <div className="grid gap-2 border border-dashed border-strong p-3">
               <span className="font-mono text-[11px] leading-none tracking-[0.06em] text-muted-foreground uppercase">{t("替代文本", "Alt text")}</span>
-              <p className="m-0 line-clamp-4 text-[13px] leading-relaxed text-subtle">{lang === "zh" ? ALT.zh : ALT.en}</p>
+              <p className="m-0 line-clamp-4 text-[13px] leading-relaxed text-subtle">{t(ALT.zh, ALT.en)}</p>
             </div>
           </DoDont>
           <DoDont kind="dont" bodyClassName="place-items-stretch content-center" caption={t("留空或只写文件名。", "Left empty or set to the file name.")}>

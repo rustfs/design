@@ -7,13 +7,13 @@ import { Wordmark } from "@/components/brand/logo"
 import { ShardMatrix } from "@/components/brand/matrix"
 import { QR } from "@/components/brand/qr"
 import { DoDont, Note, Page, PageFooter, PageHeader, Section, Spec, Sub, Table } from "@/components/site/page"
-import { getLocale, isLocale, setLocale, t } from "@/lib/i18n"
+import { fill, getLocale, isLocale, setLocale, t, tr } from "@/lib/i18n"
 import { HealBanner } from "./_banner"
 import { Cta, CTA, Dim, DriveGrid, Fn, Footnote, M, MESSAGES, MessageGlyph, Mini, StripeRows } from "./_parts"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "广告投放" : "Advertising" }
+  return { title: isLocale(locale) ? tr(locale, "广告投放", "Advertising") : "Advertising" }
 }
 
 /** Minimum widths keep long cells readable; narrow screens scroll the table instead of crushing it. */
@@ -27,13 +27,25 @@ const fmt = (name: ReactNode, group: ReactNode) => (
 )
 
 const S3_CALLS = ["PutObject", "GetObject", "ListObjectsV2", "DeleteObject", "CopyObject", "CreateMultipartUpload"]
+
+function withMark(line: string, supClass: string) {
+  const end = line.endsWith("。") ? "。" : line.endsWith(".") ? "." : ""
+  const body = end ? line.slice(0, -1) : line
+  return (
+    <>
+      {body}
+      <sup className={supClass}>1</sup>
+      {end}
+    </>
+  )
+}
 const AI_PREFIXES = ["datasets/", "checkpoints/", "embeddings/", "eval/", "logs/", "features/"]
 
 export default async function AdsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (isLocale(locale)) setLocale(locale)
   const lang = getLocale()
-  const both = (l: { zh: string; en: string }) => (lang === "zh" ? [l.zh, l.en] : [l.en, l.zh])
+  const lineOf = (l: { zh: string; en: string }) => t(l.zh, l.en)
 
   return (
     <Page>
@@ -41,7 +53,6 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
         path="s3://rustfs-brand/ads/"
         label="Templates · Advertising"
         title={t("广告投放", "Advertising")}
-        subtitle={t("Advertising", "广告投放")}
         lede={t(
           "展示、社交、户外与印刷共用一套投放系统：尺寸会变，结构不变。",
           "Display, social, outdoor and print share one campaign system: the size changes, the structure does not.",
@@ -77,7 +88,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
               <Wordmark className="ab-logo u-h-5" />
               <div className="grid justify-items-start u-gap-6">
                 <h3 className="ab-head [&_[data-l=zh]]:leading-[1.16] u-text-12 leading-[0.98]">
-                  <L zh={<>丢盘，<br />不丢数据<Fn />。</>} en={<>Lose drives.<br />Keep data.<Fn /></>} />
+                  <L zh={<>丢盘，<br />不丢数据。<Fn /></>} en={<>Lose drives.<br />Keep data.<Fn /></>} />
                 </h3>
                 <Cta {...CTA.download} className="u-h-8.5 u-gap-2.5 u-px-3.5 u-text-3" />
               </div>
@@ -156,9 +167,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
             <Spec on="ink" bodyClassName="place-items-stretch content-center" caption={t("上标数字 · 同一画面 · 不小于 9 px", "Superscript numeral · same artboard · 9 px minimum")}>
               <div className="grid w-full max-w-[440px] gap-5 justify-self-center">
                 <span className="font-display text-[clamp(26px,3vw,34px)] leading-[1.08] font-[750] text-balance text-white [font-stretch:112%]">
-                  {t("丢盘，不丢数据", "Lose drives. Keep data.")}
-                  <sup className="ml-0.5 font-sans text-[0.4em] font-semibold">1</sup>
-                  {t("。", "")}
+                  {withMark(t("丢盘，不丢数据。", "Lose drives. Keep data."), "ml-0.5 font-sans text-[0.4em] font-semibold")}
                 </span>
                 <div className="grid grid-cols-[1fr_auto] items-start gap-4 border-t border-white/15 pt-3">
                   <span className="grid grid-cols-[auto_1fr] gap-x-1.5 text-[12px] leading-snug text-neutral-300">
@@ -194,17 +203,22 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
         <Table
           head={["#", t("信息", "Message"), t("依据", "Proof line"), t("图形", "Graphic"), t("长度", "Length")]}
           rows={MESSAGES.map((m, i) => {
-            const [a, b] = both(m.msg)
-            const [p, q] = both(m.proof)
+            const a = lineOf(m.msg)
+            const p = lineOf(m.proof)
+            const end = a.endsWith("。") ? "。" : a.endsWith(".") ? "." : ""
+            const body = m.footnote && end ? a.slice(0, -1) : a
+            const cjk = lang === "zh" || lang === "ja"
+            const length = cjk
+              ? fill(t("{n} 字", "{n} characters"), { n: [...a.replace(/\s/g, "")].length })
+              : fill(t("{n} 个词", "{n} words"), { n: a.trim().split(/\s+/).filter(Boolean).length })
             return [
               <span key="n" className="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>,
               <span key="m" className="grid min-w-[13em] gap-1">
                 <b className="font-display text-[19px] leading-[1.2] font-[750] text-foreground [font-stretch:112%]">
-                  {m.footnote && a.endsWith("。") ? a.slice(0, -1) : a}
+                  {body}
                   {m.footnote && <sup className="ml-0.5 font-sans text-[10px] font-semibold">1</sup>}
-                  {m.footnote && a.endsWith("。") && "。"}
+                  {m.footnote && end}
                 </b>
-                <span className="text-[13px] text-muted-foreground">{b}</span>
               </span>,
               <span key="p" className="grid min-w-[16em] gap-1">
                 <span className="font-mono text-[11px] leading-none tracking-[0.06em] text-muted-foreground uppercase">{m.footnote ? t("脚注 · 与信息同时出现", "Footnote · always shown") : t("依据行", "Proof line")}</span>
@@ -212,7 +226,6 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
                   {m.footnote && <sup className="mr-1 font-semibold">1</sup>}
                   {p}
                 </span>
-                {p !== q && <span className="text-[13px] text-muted-foreground">{q}</span>}
               </span>,
               <span key="g" className="grid min-w-[12em] gap-2.5">
                 <MessageGlyph id={m.id} />
@@ -226,7 +239,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
                   }[m.id]
                 }</span>
               </span>,
-              <span key="l" className="font-mono text-[13px] whitespace-nowrap">{t(`${m.zhCount} 字 · ${m.enWords} 词`, `${m.enWords} words · ${m.zhCount} chars`)}</span>,
+              <span key="l" className="font-mono text-[13px] whitespace-nowrap">{length}</span>,
             ]
           })}
         />
@@ -293,7 +306,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
             <div className="ab-frame right-[52%]">
               <Wordmark className="ab-logo u-h-6" />
               <h3 className="ab-head [&_[data-l=zh]]:leading-[1.16] u-text-16 leading-[0.98]">
-                <L zh={<>丢盘，<br />不丢数据<Fn />。</>} en={<>Lose drives.<br />Keep data.<Fn /></>} />
+                <L zh={<>丢盘，<br />不丢数据。<Fn /></>} en={<>Lose drives.<br />Keep data.<Fn /></>} />
               </h3>
               <Footnote {...M.drives.proof} className="u-text-4 max-w-[34em]" />
             </div>
@@ -312,7 +325,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
               <Wordmark className="ab-logo u-h-17 self-center" />
               <div className="grid min-w-0 flex-1 u-gap-5">
                 <p className="ab-head [&_[data-l=zh]]:leading-[1.16] u-text-24 leading-none whitespace-nowrap">
-                  <L zh={<>S3 调用不变，底层换成 Rust<Fn />。</>} en={<>Same S3 calls. Rust underneath.<Fn /></>} />
+                  <L zh={<>S3 调用不变，底层换成 Rust。<Fn /></>} en={<>Same S3 calls. Rust underneath.<Fn /></>} />
                 </p>
                 <Footnote {...M.s3.proof} className="u-text-10.5 whitespace-nowrap" />
               </div>
@@ -340,7 +353,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
               <Wordmark className="ab-logo u-h-5.5" />
               <div className="grid justify-items-start u-gap-4">
                 <h3 className="ab-head [&_[data-l=zh]]:leading-[1.16] u-text-9 leading-none">
-                  <L zh={<>丢盘，<br />不丢数据<Fn />。</>} en={<>Lose drives.<br />Keep data.<Fn /></>} />
+                  <L zh={<>丢盘，<br />不丢数据。<Fn /></>} en={<>Lose drives.<br />Keep data.<Fn /></>} />
                 </h3>
                 <Cta {...CTA.download} className="u-h-11 u-gap-2 u-px-3.5 u-text-4.5" />
               </div>
@@ -415,7 +428,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
             <div className="absolute top-[290px] right-[180px] left-(--m) grid u-gap-7">
               <Wordmark className="ab-logo u-h-5" />
               <h3 className="ab-head [&_[data-l=zh]]:leading-[1.16] u-text-11 leading-[0.98]">
-                <L zh={<>丢盘，<br />不丢数据<Fn />。</>} en={<>Lose drives.<br />Keep data.<Fn /></>} />
+                <L zh={<>丢盘，<br />不丢数据。<Fn /></>} en={<>Lose drives.<br />Keep data.<Fn /></>} />
               </h3>
             </div>
             <div className="absolute top-[740px] right-[180px] left-(--m)">
@@ -442,7 +455,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
               <Wordmark className="ab-logo u-h-5" />
               <div className="grid justify-items-start u-gap-5">
                 <h3 className="ab-head [&_[data-l=zh]]:leading-[1.16] u-text-8.5 leading-[1]">
-                  <L zh={<>S3 调用不变，<br />底层换成 Rust<Fn />。</>} en={<>Same S3 calls.<br />Rust underneath.<Fn /></>} />
+                  <L zh={<>S3 调用不变，<br />底层换成 Rust。<Fn /></>} en={<>Same S3 calls.<br />Rust underneath.<Fn /></>} />
                 </h3>
                 <Cta {...CTA.docs} className="u-h-8 u-gap-2 u-px-3 u-text-2.75" />
               </div>
@@ -533,7 +546,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
             <div className="ab-frame right-[46%]">
               <Wordmark className="ab-logo u-h-7" />
               <h3 className="ab-display u-text-19 leading-[0.94] tracking-[-0.03em]">
-                <L zh={<span className="ab-zh u-text-20 leading-[1.08]">丢盘，<br />不丢数据<Fn />。</span>} en={<>Lose drives.<br />Keep data.<Fn /></>} />
+                <L zh={<span className="ab-zh u-text-20 leading-[1.08]">丢盘，<br />不丢数据。<Fn /></span>} en={<>Lose drives.<br />Keep data.<Fn /></>} />
               </h3>
               <div className="flex items-center u-gap-4">
                 <Cta {...CTA.download} className="u-h-10 u-gap-3 u-px-4 u-text-3.75" />
@@ -584,7 +597,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
             <div className="ab-frame">
               <Wordmark className="ab-logo u-h-5" />
               <h3 className="ab-head [&_[data-l=zh]]:leading-[1.16] u-text-8.5 leading-[1]">
-                <L zh={<>S3 调用不变，<br />底层换成 Rust<Fn />。</>} en={<>Same S3 calls.<br />Rust underneath.<Fn /></>} />
+                <L zh={<>S3 调用不变，<br />底层换成 Rust。<Fn /></>} en={<>Same S3 calls.<br />Rust underneath.<Fn /></>} />
               </h3>
               <div className="grid u-gap-3">
                 <div className="grid grid-cols-2 u-gap-1.5">
@@ -685,7 +698,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
                 <Wordmark className="ab-logo u-h-5.5" />
                 <div className="grid justify-items-start u-gap-4">
                   <h3 className="ab-head [&_[data-l=zh]]:leading-[1.16] u-text-9 leading-none">
-                    <L zh={<>丢盘，<br />不丢数据<Fn />。</>} en={<>Lose drives.<br />Keep data.<Fn /></>} />
+                    <L zh={<>丢盘，<br />不丢数据。<Fn /></>} en={<>Lose drives.<br />Keep data.<Fn /></>} />
                   </h3>
                   <Cta {...CTA.download} className="u-h-11 u-gap-2 u-px-3.5 u-text-4.5" />
                 </div>
@@ -716,9 +729,7 @@ export default async function AdsPage({ params }: { params: Promise<{ locale: st
           {/* 2 · footnoted claim */}
           <DoDont kind="do" on="paper" bodyClassName="place-items-start content-center gap-3" caption={t("有条件的表述加上标与脚注。", "Conditions get a superscript and footnote.")}>
             <span className="font-display text-[30px] leading-[1.05] font-[750] text-neutral-950 [font-stretch:112%]">
-              {t("丢盘，不丢数据", "Lose drives. Keep data.")}
-              <sup className="ml-0.5 font-sans text-[12px] font-semibold">1</sup>
-              {t("。", "")}
+              {withMark(t("丢盘，不丢数据。", "Lose drives. Keep data."), "ml-0.5 font-sans text-[12px] font-semibold")}
             </span>
             <span className="grid max-w-[34em] grid-cols-[auto_1fr] gap-x-1.5 text-[12px] leading-snug text-neutral-700">
               <b className="font-semibold">1</b>

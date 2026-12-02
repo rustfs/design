@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
 import { DoDont, Note, Page, PageFooter, PageHeader, Section, Sub, Table } from "@/components/site/page"
-import { isLocale, setLocale, t, type Locale } from "@/lib/i18n"
+import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
 import { typography } from "@/lib/tokens"
 import { cn } from "@/lib/utils"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: locale === "zh" ? "字体" : "Typography" }
+  return { title: isLocale(locale) ? tr(locale, "字体", "Typography") : "Typography" }
 }
 
 const FAMILY: Record<string, string> = { display: "var(--font-display)", sans: "var(--font-sans)", mono: "var(--font-mono)" }
@@ -15,44 +15,44 @@ export default async function TypePage({ params }: { params: Promise<{ locale: s
   const { locale: raw } = await params
   const locale = (isLocale(raw) ? raw : "en") as Locale
   setLocale(locale)
-  const zh = locale === "zh"
+  const cjk = locale === "zh" || locale === "ja"
 
   const sample: Record<string, string> = {
     "display-2xl": "1.0.1",
-    "display-xl": zh ? "AI 时代的基建" : "Byte by byte",
-    "display-lg": zh ? "丢盘，不丢数据" : "Lose drives. Keep data.",
-    "display-md": zh ? "兼容 S3 的对象存储" : "S3-compatible object storage",
-    "headline-lg": zh ? "纠删码如何保证数据完整" : "How erasure coding keeps data whole",
-    "headline-md": zh ? "按池扩展，不停机" : "Grow by pools without downtime",
-    "headline-sm": zh ? "配置站点复制" : "Configure site replication",
-    title: zh ? "存储桶生命周期规则" : "Bucket lifecycle rules",
-    "body-lg": zh ? "每个对象被切分为数据块与校验块，分散写入纠删集中的每块盘。" : "Each object is split into data and parity shards spread across every drive in an erasure set.",
-    "body-md": zh ? "任意两块盘离线时，EC 4+2 配置下的数据仍可读取，并在盘恢复后自动修复。" : "With EC 4+2, data stays readable with any two drives offline and heals once they return.",
-    "body-sm": zh ? "位腐烂保护会在读取时校验每个数据块。" : "Bitrot protection verifies every shard on read.",
-    caption: zh ? "数据来源：RustFS 官方网站。统计日期：2026-10-14。" : "Source: the official RustFS website. As of 2026-10-14.",
-    "label-md": "Release · 2026-10",
-    "label-sm": "EC 4+2 · 6 drives",
+    "display-xl": t("AI 时代的基建", "Byte by byte"),
+    "display-lg": t("丢盘，不丢数据", "Lose drives. Keep data."),
+    "display-md": t("兼容 S3 的对象存储", "S3-compatible object storage"),
+    "headline-lg": t("纠删码如何保证数据完整", "How erasure coding keeps data whole"),
+    "headline-md": t("按池扩展，不停机", "Grow by pools without downtime"),
+    "headline-sm": t("配置站点复制", "Configure site replication"),
+    title: t("存储桶生命周期规则", "Bucket lifecycle rules"),
+    "body-lg": t("每个对象被切分为数据块与校验块，分散写入纠删集中的每块盘。", "Each object is split into data and parity shards spread across every drive in an erasure set."),
+    "body-md": t("任意两块盘离线时，EC 4+2 配置下的数据仍可读取，并在盘恢复后自动修复。", "With EC 4+2, data stays readable with any two drives offline and heals once they return."),
+    "body-sm": t("位腐烂保护会在读取时校验每个数据块。", "Bitrot protection verifies every shard on read."),
+    caption: t("数据来源：RustFS 官方网站。统计日期：2026-10-14。", "Source: the official RustFS website. As of 2026-10-14."),
+    "label-md": t("发布 · 2026-10", "Release · 2026-10"),
+    "label-sm": t("EC 4+2 · 6 块盘", "EC 4+2 · 6 drives"),
     code: "docker run -d -p 9000:9000 rustfs/rustfs:latest",
     numeral: "15,154,618",
   }
 
-  const use: Record<string, [string, string]> = {
-    "display-2xl": ["版本号、海报主数字", "Version numbers, poster figures"],
-    "display-xl": ["首屏与海报标题", "Hero and poster headlines"],
-    "display-lg": ["页面主标题", "Page titles"],
-    "display-md": ["分区大标题", "Large section titles"],
-    "headline-lg": ["章节标题", "Chapter headings"],
-    "headline-md": ["小节标题", "Section headings"],
-    "headline-sm": ["卡片与模块标题", "Card and module titles"],
-    title: ["列表与表单标题", "List and form titles"],
-    "body-lg": ["导语", "Lead paragraphs"],
-    "body-md": ["正文", "Body text"],
-    "body-sm": ["辅助说明、表格", "Supporting text, tables"],
-    caption: ["注释、来源", "Captions, sources"],
-    "label-md": ["栏目标签、眉题", "Category labels, eyebrows"],
-    "label-sm": ["数据标注", "Data annotations"],
-    code: ["代码与命令", "Code and commands"],
-    numeral: ["指标数字", "Metric figures"],
+  const use: Record<string, string> = {
+    "display-2xl": t("版本号、海报主数字", "Version numbers, poster figures"),
+    "display-xl": t("首屏与海报标题", "Hero and poster headlines"),
+    "display-lg": t("页面主标题", "Page titles"),
+    "display-md": t("分区大标题", "Large section titles"),
+    "headline-lg": t("章节标题", "Chapter headings"),
+    "headline-md": t("小节标题", "Section headings"),
+    "headline-sm": t("卡片与模块标题", "Card and module titles"),
+    title: t("列表与表单标题", "List and form titles"),
+    "body-lg": t("导语", "Lead paragraphs"),
+    "body-md": t("正文", "Body text"),
+    "body-sm": t("辅助说明、表格", "Supporting text, tables"),
+    caption: t("注释、来源", "Captions, sources"),
+    "label-md": t("栏目标签、眉题", "Category labels, eyebrows"),
+    "label-sm": t("数据标注", "Data annotations"),
+    code: t("代码与命令", "Code and commands"),
+    numeral: t("指标数字", "Metric figures"),
   }
 
   return (
@@ -61,7 +61,6 @@ export default async function TypePage({ params }: { params: Promise<{ locale: s
         path="s3://rustfs-brand/type/"
         label="Guidelines · Typography"
         title={t("字体", "Typography")}
-        subtitle={t("Typography", "字体")}
         lede={t("Archivo 加宽体做展示，Geist 做正文，Geist Mono 做数据；中文用 HarmonyOS Sans SC。", "Archivo Expanded for display, Geist for text, Geist Mono for data; HarmonyOS Sans SC for Chinese.")}
         meta={[
           { k: t("展示", "Display"), v: "Archivo 112–125%" },
@@ -87,7 +86,7 @@ export default async function TypePage({ params }: { params: Promise<{ locale: s
             role={t("正文 · 界面", "Text · interface")}
             meta={[t("字重 400 / 500 / 600", "Weights 400 / 500 / 600"), "SIL OFL 1.1"]}
             glyph={<span className="font-sans font-medium">Aa</span>}
-            line={<span className="font-sans font-medium tracking-[-0.01em]">Object storage, accounted for</span>}
+            line={<span className="font-sans font-medium tracking-[-0.01em]">{t("对象存储，从字节算起", "Object storage, accounted for")}</span>}
             chars="abcdefghijklmnopqrstuvwxyz 0123456789 (.,:;!?)"
             charsClass="font-sans"
           />
@@ -104,9 +103,9 @@ export default async function TypePage({ params }: { params: Promise<{ locale: s
             name="HarmonyOS Sans SC"
             role={t("中文 · 标题与正文", "Chinese · headlines and text")}
             meta={[t("替代：思源黑体 Source Han Sans SC", "Alternative: Source Han Sans SC"), t("网页回退：PingFang SC / Microsoft YaHei", "Web fallback: PingFang SC / Microsoft YaHei")]}
-            glyph={<span className="font-display font-extrabold">字</span>}
-            line={<span className="font-display font-extrabold">AI 时代的基建，从每一个字节算起。</span>}
-            chars="对象存储 纠删码 校验块 存储桶 修复 复制 生命周期"
+            glyph={<span className="font-display font-extrabold">{t("字", "Aa")}</span>}
+            line={<span className="font-display font-extrabold">{t("AI 时代的基建，从每一个字节算起。", "AI infrastructure, accounted for byte by byte.")}</span>}
+            chars={t("对象存储 纠删码 校验块 存储桶 修复 复制 生命周期", "object storage erasure coding parity bucket heal replicate lifecycle")}
             charsClass="font-sans"
           />
         </div>
@@ -141,7 +140,7 @@ export default async function TypePage({ params }: { params: Promise<{ locale: s
                   {"fontStretch" in s ? ` · ${s.fontStretch}` : ""}
                   {s.letterSpacing !== "0em" ? ` · ${s.letterSpacing}` : ""}
                 </span>
-                <span className="font-sans text-faint">{t(use[s.name][0], use[s.name][1])}</span>
+                <span className="font-sans text-faint">{use[s.name]}</span>
               </div>
               <div
                 className="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap"
@@ -149,7 +148,7 @@ export default async function TypePage({ params }: { params: Promise<{ locale: s
                   fontFamily: FAMILY[s.fontFamily],
                   fontSize: parseInt(s.fontSize) > 40 ? `min(${s.fontSize}, 9vw)` : s.fontSize,
                   lineHeight: s.lineHeight,
-                  letterSpacing: zh && s.fontFamily === "display" ? 0 : s.letterSpacing,
+                  letterSpacing: cjk && s.fontFamily === "display" ? 0 : s.letterSpacing,
                   fontWeight: s.fontWeight,
                   fontStretch: "fontStretch" in s ? s.fontStretch : undefined,
                   textTransform: "textTransform" in s ? (s.textTransform as "uppercase") : undefined,
@@ -167,9 +166,9 @@ export default async function TypePage({ params }: { params: Promise<{ locale: s
         <Table
           head={[t("项目", "Item"), t("规则", "Rule"), t("示例", "Example")]}
           rows={[
-            [t("空格", "Spacing"), t("中英文、数字之间加半角空格", "Half-width space between scripts"), "RustFS 1.0 正式发布"],
-            [t("标点", "Punctuation"), t("全角标点，引号用「」", "Full-width punctuation, 「」 quotes"), "「流向 S」符号"],
-            [t("字距", "Tracking"), t("标题字距为 0，不用负字距", "Zero tracking, never negative"), "从每一个字节算起。"],
+            [t("空格", "Spacing"), t("中英文、数字之间加半角空格", "Half-width space between scripts"), t("RustFS 1.0 正式发布", "RustFS 1.0 is out")],
+            [t("标点", "Punctuation"), t("全角标点，引号用「」", "Full-width punctuation and corner quotes"), t("「流向 S」符号", "“Flow S” symbol")],
+            [t("字距", "Tracking"), t("标题字距为 0，不用负字距", "Zero tracking, never negative"), t("从每一个字节算起。", "Accounted for byte by byte.")],
             [t("行高", "Line height"), t("标题 ≥ 1.15，正文 1.7–1.8", "Headlines ≥ 1.15, body 1.7–1.8"), "—"],
             [t("字重", "Weight"), t("Bold / Heavy，不用合成粗斜体", "Bold / Heavy; no synthetic styles"), "—"],
             [t("数字", "Numerals"), t("一律阿拉伯数字", "Arabic numerals only"), "15.15M · 2026-10-14"],
@@ -177,10 +176,10 @@ export default async function TypePage({ params }: { params: Promise<{ locale: s
         />
         <div className="grid gap-4 md:grid-cols-2">
           <DoDont kind="do" on="white" bodyClassName="place-items-start content-center" caption={t("中英之间有空格，标题字距为 0。", "A space between scripts, zero tracking on the headline.")}>
-            <span className="font-display text-[clamp(22px,2.6vw,32px)] leading-tight font-extrabold text-neutral-950">RustFS 1.0 正式发布</span>
+            <span className="font-display text-[clamp(22px,2.6vw,32px)] leading-tight font-extrabold text-neutral-950">{t("RustFS 1.0 正式发布", "RustFS 1.0 is out")}</span>
           </DoDont>
           <DoDont kind="dont" on="white" bodyClassName="place-items-start content-center" caption={t("缺少空格、负字距、合成斜体。", "Missing spaces, negative tracking, synthetic italics.")}>
-            <span className="font-display text-[clamp(22px,2.6vw,32px)] leading-tight font-extrabold tracking-[-0.08em] text-neutral-950 italic">RustFS1.0正式发布</span>
+            <span className="font-display text-[clamp(22px,2.6vw,32px)] leading-tight font-extrabold tracking-[-0.08em] text-neutral-950 italic">{t("RustFS1.0正式发布", "RustFS1.0isout")}</span>
           </DoDont>
         </div>
       </Section>
@@ -203,7 +202,7 @@ export default async function TypePage({ params }: { params: Promise<{ locale: s
       <Section id="hierarchy" tag="Hierarchy" title={t("层级示范", "Hierarchy in practice")} lede={<p>{t("一个版块最多四级：眉题、标题、正文、数据。", "Four levels at most: eyebrow, headline, body, data.")}</p>}>
         <div className="grid gap-10 border border-border p-[clamp(24px,5vw,64px)] md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className="grid content-start gap-5">
-            <span className="type-label-md text-muted-foreground">Engineering · 12 min</span>
+            <span className="type-label-md text-muted-foreground">{t("工程 · 12 分钟", "Engineering · 12 min")}</span>
             <h3 className="font-display text-[clamp(32px,4.4vw,56px)] leading-[1.02] font-extrabold tracking-[-0.02em] [font-stretch:125%]">{t<React.ReactNode>(<>坏了两块盘，<br />数据为什么还在</>, "Two drives down. Why is the data still here?")}</h3>
             <p className="max-w-[56ch] text-lg leading-[1.7] text-subtle">{t("RustFS 将每个对象切分为 4 个数据块与 2 个校验块，分别写入 6 块盘。读取时只需任意 4 块，缺失的部分在后台由校验块重建。", "RustFS splits each object into four data shards and two parity shards across six drives. Any four are enough to read; the missing pieces are rebuilt from parity in the background.")}</p>
           </div>

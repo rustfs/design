@@ -204,6 +204,10 @@
   .ab[data-lang="en"] [data-l="zh"] {
     display: none !important;
   }
+  html[lang="ja"] {
+    --font-sans: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", var(--font-geist-sans, "Geist"), sans-serif;
+    --font-display: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", var(--font-archivo, "Archivo"), sans-serif;
+  }
 
   /* Surface modes. Fixed values on purpose: an exported image must not follow the viewer's theme. */
   .t-ink { --ab-bg: #0B0E14; --ab-fg: #FFFFFF; --ab-fg-2: #C4C9D2; --ab-muted: #9AA0AC; --ab-line: rgba(255, 255, 255, 0.14); --ab-panel: #13171E; --ab-data: #0062FF; --ab-parity: #FF5E14; --ab-empty: rgba(255, 255, 255, 0.16); --ab-logo: #FFFFFF; --ab-brand: #5C99FF; --ab-accent: #FF5E14; --ab-on-data: #FFFFFF; }

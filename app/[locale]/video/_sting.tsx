@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react"
 import { flushSync } from "react-dom"
-import { L } from "@/components/artboard/l"
 import { Template, TemplateGrid } from "@/components/artboard/template"
 import { Icon } from "@/components/brand/icon"
 import { Wordmark } from "@/components/brand/logo"
@@ -141,6 +140,7 @@ const LETTER_VARS = "[&_.l-r]:[transform:translateY(var(--l0))] [&_.l-u]:[transf
 
 /** One frame of the sting, rendered from time alone, so any frame can be inspected or exported. */
 export function StingFrame({ variant, t }: { variant: Variant; t: number }) {
+  const copy = useT()
   const f = frameAt(variant, t)
   const vars = Object.fromEntries(f.letters.map((p, i) => [`--l${i}`, `${((1 - p) * 64).toFixed(2)}px`])) as CSSProperties
   const rise = (p: number) => ({ opacity: p, transform: `translateY(calc(var(--u) * ${((1 - p) * 1.5).toFixed(3)}))` })
@@ -161,7 +161,7 @@ export function StingFrame({ variant, t }: { variant: Variant; t: number }) {
             <Wordmark className="h-full w-auto text-ab-logo" />
           </div>
           <p className="u-mt-6 font-display u-text-3.75 leading-[1.2] font-semibold tracking-[-0.005em] text-ab-fg-2 [font-stretch:112%]" style={rise(f.line)}>
-            <L zh="AI 时代的基建，从每一个字节算起。" en="AI infrastructure, accounted for byte by byte." />
+            {copy("AI 时代的基建，从每一个字节算起。", "AI infrastructure, accounted for byte by byte.")}
           </p>
           {variant === "outro" && (
             <p className="ab-url u-mt-3 u-text-2.75 text-ab-brand" style={rise(f.url)}>
