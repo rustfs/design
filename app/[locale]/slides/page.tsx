@@ -5,6 +5,7 @@ import { ShardMatrix } from "@/components/brand/matrix"
 import { Stripe } from "@/components/brand/stripe"
 import { DoDont, Note, Page, PageFooter, PageHeader, Prose, Section, Sub, Table } from "@/components/site/page"
 import { isLocale, setLocale, t, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { Deck } from "./_deck"
 import { Master } from "./_master"
@@ -13,7 +14,10 @@ import { PresentDeck } from "./_present"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "演示文稿", "Slides") : "Slides" }
+  return {
+    title: isLocale(locale) ? tr(locale, "演示文稿", "Slides") : "Slides",
+    alternates: designAlternates(locale, "slides"),
+  }
 }
 
 /** A small 16:9 slide for the Do & Don't specimens; type is sized in container units. */

@@ -4,6 +4,7 @@ import { Template, TemplateGrid } from "@/components/artboard/template"
 import { Wordmark } from "@/components/brand/logo"
 import { DoDont, Page, PageFooter, PageHeader, Section, Table } from "@/components/site/page"
 import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import {
   Carousel1,
@@ -29,7 +30,10 @@ import { AvatarImg, Mini } from "./_shared"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "社交媒体", "Social") : "Social" }
+  return {
+    title: isLocale(locale) ? tr(locale, "社交媒体", "Social") : "Social",
+    alternates: designAlternates(locale, "social"),
+  }
 }
 
 const ALT = {

@@ -725,8 +725,8 @@ export function PageSectionTemplates() {
             <BlogCard cat={<L zh="教程" en="Tutorial" />} date="2026-08-19" icon="terminal" title={<L zh="分步教程：使用 RPM/DEB 软件包安装 RustFS" en="Step-by-Step Tutorial: How to Install RustFS with RPM/DEB Packages" />} />
             <BlogCard cat={<L zh="案例" en="Case study" />} date="2026-08-06" icon="chip" title={<L zh="借助 Nawāt 与 RustFS 管理 AI 微调存储" en="Managing AI Fine-Tuning Storage with Nawāt and RustFS" />} />
             <BlogCard cat={<L zh="集成" en="Integration" />} date="2026-08-04" icon="key" title={<L zh="GitLab 与 RustFS 集成：OIDC 单点登录与 S3 对象存储" en="GitLab and RustFS Integration: OIDC SSO and S3 Object Storage" />} />
-            <BlogCard cat={<L zh="迁移指南" en="Migration" />} icon="migrate" title={<L zh="从 MinIO 迁移到 RustFS：技术指南" en="Migrating from MinIO to RustFS: A Technical Guide" />} />
-            <BlogCard cat={<L zh="迁移指南" en="Migration" />} icon="replicate" title={<L zh="二进制替换：从 MinIO 迁移到 RustFS 的简便方式" en="Binary replacement: a simple way to migrate from MinIO to RustFS" />} />
+            <BlogCard cat={<L zh="迁移指南" en="Migration" />} icon="migrate" title={<L zh="将 S3 对象迁移到 RustFS" en="How to move S3 objects to RustFS" />} />
+            <BlogCard cat={<L zh="迁移指南" en="Migration" />} icon="replicate" title={<L zh="如何核对复制到 RustFS 的 S3 对象" en="How to verify an S3 copy in RustFS" />} />
           </div>
         </div>
       </Template>

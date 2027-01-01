@@ -5,11 +5,15 @@ import { Icon } from "@/components/brand/icon"
 import { AppIcon, BrandSymbol, Wordmark } from "@/components/brand/logo"
 import { Note, Page, PageFooter, PageHeader, Prose, Section } from "@/components/site/page"
 import { fill, isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "资源下载", "Downloads") : "Downloads" }
+  return {
+    title: isLocale(locale) ? tr(locale, "资源下载", "Downloads") : "Downloads",
+    alternates: designAlternates(locale, "downloads"),
+  }
 }
 
 type Asset = { name: string; zh: string; en: string; bg: string; preview: React.ReactNode; files: { label: string; href: string }[] }

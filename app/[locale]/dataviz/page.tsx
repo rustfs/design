@@ -1,11 +1,15 @@
 import type { Metadata } from "next"
 import { DoDont, Note, Page, PageFooter, PageHeader, Section, Spec, Table } from "@/components/site/page"
 import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { dataviz } from "@/lib/tokens"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "数据可视化", "Data visualisation") : "Data visualisation" }
+  return {
+    title: isLocale(locale) ? tr(locale, "数据可视化", "Data visualisation") : "Data visualisation",
+    alternates: designAlternates(locale, "dataviz"),
+  }
 }
 
 const AXIS = "var(--muted-foreground)"

@@ -8,12 +8,16 @@ import { ShardMatrix } from "@/components/brand/matrix"
 import { QR } from "@/components/brand/qr"
 import { DoDont, Note, Page, PageFooter, PageHeader, Section, Spec, Sub, Table } from "@/components/site/page"
 import { fill, getLocale, isLocale, setLocale, t, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { HealBanner } from "./_banner"
 import { Cta, CTA, Dim, DriveGrid, Fn, Footnote, M, MESSAGES, MessageGlyph, Mini, StripeRows } from "./_parts"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "广告投放", "Advertising") : "Advertising" }
+  return {
+    title: isLocale(locale) ? tr(locale, "广告投放", "Advertising") : "Advertising",
+    alternates: designAlternates(locale, "ads"),
+  }
 }
 
 /** Minimum widths keep long cells readable; narrow screens scroll the table instead of crushing it. */

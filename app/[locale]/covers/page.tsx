@@ -7,10 +7,14 @@ import { ShardMatrix } from "@/components/brand/matrix"
 import { Stripe } from "@/components/brand/stripe"
 import { DoDont, Page, PageFooter, PageHeader, Section, Table } from "@/components/site/page"
 import { isLocale, setLocale, t, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "文章封面", "Article covers") : "Article covers" }
+  return {
+    title: isLocale(locale) ? tr(locale, "文章封面", "Article covers") : "Article covers",
+    alternates: designAlternates(locale, "covers"),
+  }
 }
 
 const Arrow = ({ className }: { className?: string }) => (
@@ -379,17 +383,17 @@ export default async function CoversPage({ params }: { params: Promise<{ locale:
             <div className="ab-frame">
               <div className="ab-row">
                 <Wordmark className="ab-logo" />
-                <span className="ab-label"><L zh="迁移指南 · " en="Migration guide · " /><b><L zh="15 分钟" en="15 min" /></b></span>
+                <span className="ab-label"><L zh="迁移指南 · " en="Migration guide · " /><b>S3</b></span>
               </div>
-              <h3 className="ab-zh u-text-8.5 leading-[1.18] max-w-[11em]"><L zh="从 MinIO 迁移到 RustFS：一份技术指南" en="A technical guide to migrating from MinIO to RustFS" /></h3>
+              <h3 className="ab-zh u-text-8.5 leading-[1.18] max-w-[11em]"><L zh="将 S3 对象迁移到 RustFS" en="How to move S3 objects to RustFS" /></h3>
               <div className="grid grid-cols-[1fr_1.4fr_1fr] items-center border-t border-ab-line u-pt-4">
                 <div className="grid u-gap-1.5 border border-ab-line u-p-2.5">
                   <span className="font-mono u-text-2 text-ab-muted">FROM</span>
-                  <b className="u-text-3.5 font-semibold">MinIO</b>
-                  <span className="font-mono u-text-2 text-ab-muted"><L zh="现有部署" en="Current deploy" /></span>
+                  <b className="u-text-3.5 font-semibold">s3://source</b>
+                  <span className="font-mono u-text-2 text-ab-muted"><L zh="源存储桶" en="Source bucket" /></span>
                 </div>
                 <div className="grid justify-items-center u-gap-1.25 u-px-2">
-                  <span className="font-mono u-text-2 font-medium tracking-[0.08em] text-ab-fg-2"><L zh="S3 API 不变" en="S3 API unchanged" /></span>
+                  <span className="font-mono u-text-2 font-medium tracking-[0.08em] text-ab-fg-2"><L zh="验证 S3 读写" en="Test S3 reads and writes" /></span>
                   <div className="grid u-h-1.5 w-full grid-cols-12 u-gap-0.5">
                     {Array.from({ length: 12 }, (_, i) => <i key={i} className={(i + 1) % 6 === 0 || (i + 2) % 6 === 0 ? "bg-ab-parity" : "bg-ab-data"} />)}
                   </div>
@@ -408,18 +412,18 @@ export default async function CoversPage({ params }: { params: Promise<{ locale:
           <Template span={6} title="Medium / dev.to" spec="1000 × 420" w={1000} h={420} themes={["ink", "paper", "signal"]} langs={["en"]} tags={["community"]} file="medium-cover">
             <div className="absolute top-1/2 right-(--m) flex -translate-y-1/2 items-center u-gap-3">
               <div className="grid u-h-40 u-w-34 content-between border border-dashed border-ab-line u-p-3 font-mono u-text-4.5 text-ab-muted">
-                <em className="text-[0.72em] tracking-[0.06em] not-italic">/usr/local/bin</em>
-                <b className="font-normal line-through decoration-ab-accent decoration-2">minio</b>
+                <em className="text-[0.72em] tracking-[0.06em] not-italic">s3://source/</em>
+                <b className="font-normal">Q1.csv</b>
               </div>
               <Arrow className="u-w-8 text-ab-muted" />
               <div className="grid u-h-40 u-w-34 content-between bg-ab-data u-p-3 font-mono u-text-4.5 text-ab-on-data">
-                <em className="text-[0.72em] tracking-[0.06em] not-italic opacity-75">/usr/local/bin</em>
-                <b className="font-normal">rustfs</b>
+                <em className="text-[0.72em] tracking-[0.06em] not-italic opacity-75">s3://target/</em>
+                <b className="font-normal">Q1.csv</b>
               </div>
             </div>
             <div className="ab-frame right-[calc(var(--u)*90+var(--m))]">
               <Wordmark className="ab-logo" />
-              <h3 className="ab-head u-text-7.5"><L zh="替换二进制：从 MinIO 迁移到 RustFS 的简单方法" en="Binary replacement: a simple way to migrate from MinIO to RustFS" /></h3>
+              <h3 className="ab-head u-text-7.5"><L zh="如何核对复制到 RustFS 的 S3 对象" en="How to verify an S3 copy in RustFS" /></h3>
             </div>
           </Template>
 

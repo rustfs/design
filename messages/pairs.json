@@ -2260,24 +2260,19 @@
     "en": "Migration guide · "
   },
   {
-    "id": "a1f5e7e62d2cb6a3",
-    "zh": "15 分钟",
-    "en": "15 min"
+    "id": "8cb0bb2dc406733b",
+    "zh": "将 S3 对象迁移到 RustFS",
+    "en": "How to move S3 objects to RustFS"
   },
   {
-    "id": "15363f77a2b0d4a",
-    "zh": "从 MinIO 迁移到 RustFS：一份技术指南",
-    "en": "A technical guide to migrating from MinIO to RustFS"
+    "id": "d5061bcde70989db",
+    "zh": "源存储桶",
+    "en": "Source bucket"
   },
   {
-    "id": "929e49b476314383",
-    "zh": "现有部署",
-    "en": "Current deploy"
-  },
-  {
-    "id": "b2c565bbfffc44ac",
-    "zh": "S3 API 不变",
-    "en": "S3 API unchanged"
+    "id": "52721989f09766e1",
+    "zh": "验证 S3 读写",
+    "en": "Test S3 reads and writes"
   },
   {
     "id": "d24aae9c3fe27e14",
@@ -2285,9 +2280,9 @@
     "en": "SDK · CLI · app code"
   },
   {
-    "id": "e23809e4755413c3",
-    "zh": "替换二进制：从 MinIO 迁移到 RustFS 的简单方法",
-    "en": "Binary replacement: a simple way to migrate from MinIO to RustFS"
+    "id": "fa775cdcbe3d9b60",
+    "zh": "如何核对复制到 RustFS 的 S3 对象",
+    "en": "How to verify an S3 copy in RustFS"
   },
   {
     "id": "7602ea8b90ae9380",
@@ -7085,24 +7080,19 @@
     "en": "Blog"
   },
   {
-    "id": "bc2b810d4078a0ab",
-    "zh": "替换二进制：\n从 MinIO 迁移到 RustFS 的简单方法",
-    "en": "Binary replacement: a simple way to migrate from MinIO to RustFS"
-  },
-  {
     "id": "74d5fed72272682c",
     "zh": "应用代码",
     "en": "App code"
   },
   {
-    "id": "fa3a32373890d6e6",
-    "zh": "保持不变",
-    "en": "Unchanged"
+    "id": "c5c5f597e590ff80",
+    "zh": "测试",
+    "en": "Test"
   },
   {
-    "id": "1b7aa228c8a3f7cb",
-    "zh": "全文见 rustfs.com 博客",
-    "en": "Read it on the rustfs.com blog"
+    "id": "f39a6b54f9787afd",
+    "zh": "用同一算法比对校验和",
+    "en": "Compare checksums using the same algorithm"
   },
   {
     "id": "27b10ca382c950b5",
@@ -8955,9 +8945,9 @@
     "en": "Talk"
   },
   {
-    "id": "bf05bea20f08f4b0",
-    "zh": "从 MinIO",
-    "en": "From MinIO"
+    "id": "967916102e8ffa58",
+    "zh": "S3 对象",
+    "en": "S3 objects"
   },
   {
     "id": "f0a94a9ade25fd13",
@@ -11088,16 +11078,6 @@
     "id": "9a7f6d0851c62816",
     "zh": "迁移指南",
     "en": "Migration"
-  },
-  {
-    "id": "7d36a4cbe7c6e088",
-    "zh": "从 MinIO 迁移到 RustFS：技术指南",
-    "en": "Migrating from MinIO to RustFS: A Technical Guide"
-  },
-  {
-    "id": "7234d77b092ab63d",
-    "zh": "二进制替换：从 MinIO 迁移到 RustFS 的简便方式",
-    "en": "Binary replacement: a simple way to migrate from MinIO to RustFS"
   },
   {
     "id": "22da0662cb2d5ec6",
