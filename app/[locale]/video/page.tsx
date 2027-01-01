@@ -135,7 +135,7 @@ function ThumbBili() {
       <div className="absolute top-(--m) right-(--m) bottom-[16%] grid u-w-36 content-center u-gap-2">
         <div className="grid u-h-20 content-between border-dashed border-ab-line u-p-3 font-mono u-text-4.5 text-ab-muted [border-width:calc(var(--u)*0.4)]">
           <em className="text-[0.6em] tracking-[0.08em] not-italic">FROM</em>
-          <b className="font-medium">MinIO</b>
+          <b className="font-medium">s3://src</b>
         </div>
         <div className="grid u-h-20 content-between bg-ab-data u-p-3 font-mono u-text-4.5 text-ab-on-data">
           <em className="text-[0.6em] tracking-[0.08em] not-italic opacity-80">TO</em>
@@ -148,7 +148,7 @@ function ThumbBili() {
           <span className="ab-label u-text-4"><L zh="迁移指南" en="Migration guide" /></span>
         </div>
         <h3 className="ab-zh u-text-13 leading-[1.12]">
-          <L zh={<>从 MinIO<br />迁移到 RustFS</>} en={<>From MinIO<br />to RustFS</>} />
+          <L zh={<>S3 对象<br />迁移到 RustFS</>} en={<>S3 objects<br />to RustFS</>} />
         </h3>
       </div>
     </>

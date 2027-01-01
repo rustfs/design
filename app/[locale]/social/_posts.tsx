@@ -314,26 +314,26 @@ export function PortraitMigrate() {
   return (
     <div className="ab-frame">
       <Head label={<><L zh="迁移指南" en="Migration guide" /> · <b><L zh="博客" en="Blog" /></b></>} />
-      <H className="u-text-7.5" zhClass="leading-[1.3]" enClass="leading-[1.06]" zh={<>替换二进制：<br />从 MinIO 迁移到 RustFS 的简单方法</>} en="Binary replacement: a simple way to migrate from MinIO to RustFS" />
+      <H className="u-text-7.5" zhClass="leading-[1.3]" enClass="leading-[1.06]" zh="如何核对复制到 RustFS 的 S3 对象" en="How to verify an S3 copy in RustFS" />
       <div className="grid u-gap-3">
         <div className="grid grid-cols-[1fr_auto_1fr] items-stretch u-gap-3">
           <div className="grid u-h-36 content-between border-[calc(var(--u)*0.25)] border-dashed border-ab-muted u-p-4 font-mono">
-            <span className="u-text-2.75 tracking-[0.04em] text-ab-muted">/usr/local/bin</span>
-            <b className="u-text-7.5 leading-none font-normal text-ab-fg-2 line-through decoration-ab-accent decoration-[calc(var(--u)*0.5)]">minio</b>
+            <span className="u-text-2.75 tracking-[0.04em] text-ab-muted">s3://source/</span>
+            <b className="u-text-7.5 leading-none font-normal text-ab-fg-2">Q1.csv</b>
           </div>
           <div className="grid place-items-center text-ab-muted">
             <ArrowDown className="u-h-8 -rotate-90" />
           </div>
           <div className="grid u-h-36 content-between bg-ab-data u-p-4 font-mono text-ab-on-data">
-            <span className="u-text-2.75 tracking-[0.04em] opacity-75">/usr/local/bin</span>
-            <b className="u-text-7.5 leading-none font-normal">rustfs</b>
+            <span className="u-text-2.75 tracking-[0.04em] opacity-75">s3://target/</span>
+            <b className="u-text-7.5 leading-none font-normal">Q1.csv</b>
           </div>
         </div>
         <div className="grid grid-cols-3 border-y border-ab-line font-mono u-text-2.75">
           {["S3 API", "SDK · CLI", <L key="c" zh="应用代码" en="App code" />].map((s, i) => (
             <span key={i} className={cn("grid u-gap-1 u-py-2", i > 0 && "border-l border-ab-line u-pl-3")}>
               <em className="u-text-2.25 tracking-[0.08em] text-ab-muted uppercase not-italic">
-                <L zh="保持不变" en="Unchanged" />
+                <L zh="测试" en="Test" />
               </em>
               <b className="font-medium">{s}</b>
             </span>
@@ -341,7 +341,7 @@ export function PortraitMigrate() {
         </div>
       </div>
       <span className="ab-url u-text-3">
-        <L zh="全文见 rustfs.com 博客" en="Read it on the rustfs.com blog" />
+        <L zh="用同一算法比对校验和" en="Compare checksums using the same algorithm" />
       </span>
     </div>
   )

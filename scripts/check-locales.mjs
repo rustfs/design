@@ -34,6 +34,11 @@ for (const locale of locales) {
     const text = visible(raw)
     const haystack = `${text}\n${raw}`
     const rel = page.slice(4)
+    // Keep the S3 migration artwork vendor-neutral across locales.
+    if (/[/\\](covers|social|video|web)[/\\]/.test(page) &&
+        /\bMinIO\b|binary\s+replacement|S3\s+API\s+unchanged/i.test(text)) {
+      failures.push(`${rel}: check the product name or migration claim in the example`)
+    }
     if (locale !== "zh" && locale !== "ja" && han.test(haystack)) {
       const sample = haystack.match(/.{0,48}[\u3400-\u9fff].{0,48}/)?.[0]?.replace(/\s+/g, " ")
       failures.push(`${rel}: Han script (${sample})`)
@@ -51,7 +56,7 @@ for (const locale of locales) {
 
 if (failures.length) {
   console.error(failures.slice(0, 80).join("\n"))
-  console.error(`\n${failures.length} locale leak(s)`)
+  console.error(`\n${failures.length} localized page issue(s)`)
   process.exit(1)
 }
 console.log("locale html check passed")
