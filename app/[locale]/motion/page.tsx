@@ -3,10 +3,14 @@ import { CodeBlock } from "@/components/site/code-block"
 import { DurationDemo, EasingDemo, HealDemo, MicroDemos, WriteDemo } from "@/components/site/motion-demos"
 import { CardLink, Note, Page, PageFooter, PageHeader, Section, Table } from "@/components/site/page"
 import { href, isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "动效", "Motion") : "Motion" }
+  return {
+    title: isLocale(locale) ? tr(locale, "动效", "Motion") : "Motion",
+    alternates: designAlternates(locale, "motion"),
+  }
 }
 
 export default async function MotionPage({ params }: { params: Promise<{ locale: string }> }) {

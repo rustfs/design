@@ -8,6 +8,7 @@ import { Stripe } from "@/components/brand/stripe"
 import { CodeBlock } from "@/components/site/code-block"
 import { DoDont, Page, PageFooter, PageHeader, Section, Spec, Sub, Table } from "@/components/site/page"
 import { isLocale, setLocale, t, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { PageSectionTemplates } from "./_artboards"
 import { AnnouncementDemo, ChecksDemo, CommandBar, HealDemo, InputsDemo, NavDemo, OverlayDemo, QuotaDemo, SelectDemo, SkeletonDemo, TabsDemo, ToastDemo } from "./_demos"
@@ -70,7 +71,10 @@ import {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "网站与组件", "Web & UI") : "Web & UI" }
+  return {
+    title: isLocale(locale) ? tr(locale, "网站与组件", "Web & UI") : "Web & UI",
+    alternates: designAlternates(locale, "web"),
+  }
 }
 
 const INSTALL = "curl -O https://rustfs.com/install_rustfs.sh && bash install_rustfs.sh"

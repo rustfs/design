@@ -1,12 +1,16 @@
 import type { Metadata } from "next"
 import { DoDont, Note, Page, PageFooter, PageHeader, Section, Sub, Table } from "@/components/site/page"
 import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { typography } from "@/lib/tokens"
 import { cn } from "@/lib/utils"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "字体", "Typography") : "Typography" }
+  return {
+    title: isLocale(locale) ? tr(locale, "字体", "Typography") : "Typography",
+    alternates: designAlternates(locale, "type"),
+  }
 }
 
 const FAMILY: Record<string, string> = { display: "var(--font-display)", sans: "var(--font-sans)", mono: "var(--font-mono)" }

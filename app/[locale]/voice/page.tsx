@@ -1,10 +1,14 @@
 import type { Metadata } from "next"
 import { DoDont, Note, Page, PageFooter, PageHeader, Section, Table } from "@/components/site/page"
 import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "语言与文案", "Voice") : "Voice" }
+  return {
+    title: isLocale(locale) ? tr(locale, "语言与文案", "Voice") : "Voice",
+    alternates: designAlternates(locale, "voice"),
+  }
 }
 
 export default async function VoicePage({ params }: { params: Promise<{ locale: string }> }) {

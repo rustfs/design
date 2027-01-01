@@ -6,12 +6,16 @@ import { DoDont, Note, Page, PageFooter, PageHeader, Section, Sub, Table } from 
 import { CopyChip } from "@/components/site/swatch"
 import { contrast, grade, oklchString, onColor, rgbString } from "@/lib/color"
 import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { dataviz, scales, semantic, syntax } from "@/lib/tokens"
 import { cn } from "@/lib/utils"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "色彩", "Color") : "Color" }
+  return {
+    title: isLocale(locale) ? tr(locale, "色彩", "Color") : "Color",
+    alternates: designAlternates(locale, "color"),
+  }
 }
 
 const INK = "#0B0E14"

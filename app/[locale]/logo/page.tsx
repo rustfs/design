@@ -3,11 +3,15 @@ import { AppIcon, BrandSymbol, Wordmark } from "@/components/brand/logo"
 import { Stripe } from "@/components/brand/stripe"
 import { CardLink, DoDont, Note, Page, PageFooter, PageHeader, Prose, Section, Spec, Sub, Table } from "@/components/site/page"
 import { href, isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { LETTERS, LOGO_PATHS, WORDMARK_VIEWBOX } from "@/lib/logo-paths"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "标志", "Logo") : "Logo" }
+  return {
+    title: isLocale(locale) ? tr(locale, "标志", "Logo") : "Logo",
+    alternates: designAlternates(locale, "logo"),
+  }
 }
 
 export default async function LogoPage({ params }: { params: Promise<{ locale: string }> }) {

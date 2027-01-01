@@ -8,13 +8,17 @@ import { ShardMatrix } from "@/components/brand/matrix"
 import { QR } from "@/components/brand/qr"
 import { DoDont, Page, PageFooter, PageHeader, Prose, Section, Sub, Table } from "@/components/site/page"
 import { getLocale, isLocale, setLocale, t, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { SafeAreas } from "./_safe"
 import { StingPlayer } from "./_sting"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "视频首尾帧", "Video") : "Video" }
+  return {
+    title: isLocale(locale) ? tr(locale, "视频首尾帧", "Video") : "Video",
+    alternates: designAlternates(locale, "video"),
+  }
 }
 
 /* 16:9 content frame: 10u left and right, 7u top and bottom (108 × 76 px at 1080p), inside the 90% title-safe area. */

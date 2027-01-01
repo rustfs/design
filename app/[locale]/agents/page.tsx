@@ -5,10 +5,14 @@ import { Icon } from "@/components/brand/icon"
 import { CodeBlock } from "@/components/site/code-block"
 import { Note, Page, PageFooter, PageHeader, Section, Table } from "@/components/site/page"
 import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "DESIGN.md 与 Skill", "DESIGN.md and skill") : "DESIGN.md and skill" }
+  return {
+    title: isLocale(locale) ? tr(locale, "DESIGN.md 与 Skill", "DESIGN.md and skill") : "DESIGN.md and skill",
+    alternates: designAlternates(locale, "agents"),
+  }
 }
 
 export default async function AgentsPage({ params }: { params: Promise<{ locale: string }> }) {

@@ -7,10 +7,14 @@ import { ShardMatrix } from "@/components/brand/matrix"
 import { Stripe } from "@/components/brand/stripe"
 import { DoDont, Page, PageFooter, PageHeader, Section, Table } from "@/components/site/page"
 import { isLocale, setLocale, t, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "文章封面", "Article covers") : "Article covers" }
+  return {
+    title: isLocale(locale) ? tr(locale, "文章封面", "Article covers") : "Article covers",
+    alternates: designAlternates(locale, "covers"),
+  }
 }
 
 const Arrow = ({ className }: { className?: string }) => (

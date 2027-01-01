@@ -3,11 +3,15 @@ import { Icon } from "@/components/brand/icon"
 import { IconBrowser } from "@/components/site/icon-browser"
 import { DoDont, Page, PageFooter, PageHeader, Section, Spec, Table } from "@/components/site/page"
 import { isLocale, setLocale, t, type Locale, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { ICONS } from "@/lib/icons"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "图标", "Icons") : "Icons" }
+  return {
+    title: isLocale(locale) ? tr(locale, "图标", "Icons") : "Icons",
+    alternates: designAlternates(locale, "icons"),
+  }
 }
 
 export default async function IconsPage({ params }: { params: Promise<{ locale: string }> }) {

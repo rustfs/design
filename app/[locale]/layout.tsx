@@ -7,6 +7,7 @@ import { Shell } from "@/components/site/shell"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { htmlLang, isLocale, locales, messagesFor, setLocale, tr, type Locale } from "@/lib/i18n"
+import { siteOrigin } from "@/lib/seo"
 import "../globals.css"
 
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-archivo", display: "swap" })
@@ -22,8 +23,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: raw } = await params
   const locale: Locale = isLocale(raw) ? raw : "en"
-  const languages = Object.fromEntries(locales.map((item) => [htmlLang[item], `/${item}/`]))
   return {
+    metadataBase: new URL(siteOrigin),
     title: { default: "RustFS Design System", template: "%s · RustFS Design System" },
     description: tr(
       locale,
@@ -33,7 +34,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     icons: { icon: "/brand/logo/favicon.svg", apple: "/apple-touch-icon.png" },
     openGraph: { type: "website", siteName: "RustFS Design System", images: [{ url: "/og.png", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", images: ["/og.png"] },
-    alternates: { languages: { ...languages, "x-default": "/en/" } },
     robots: { index: true, follow: true },
   }
 }

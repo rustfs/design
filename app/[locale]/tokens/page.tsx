@@ -5,11 +5,15 @@ import { Icon } from "@/components/brand/icon"
 import { CodeBlock } from "@/components/site/code-block"
 import { Note, Page, PageFooter, PageHeader, Section, Sub, Table } from "@/components/site/page"
 import { isLocale, setLocale, t, tr, type Locale } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { motion, semantic, space, typography } from "@/lib/tokens"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "设计令牌", "Design tokens") : "Design tokens" }
+  return {
+    title: isLocale(locale) ? tr(locale, "设计令牌", "Design tokens") : "Design tokens",
+    alternates: designAlternates(locale, "tokens"),
+  }
 }
 
 const read = (f: string) => readFileSync(join(process.cwd(), "tokens", f), "utf8")

@@ -9,11 +9,15 @@ import { Stripe } from "@/components/brand/stripe"
 import { CodeBlock } from "@/components/site/code-block"
 import { DoDont, Note, Page, PageFooter, PageHeader, Section, Spec, Sub, Table } from "@/components/site/page"
 import { fill, isLocale, setLocale, t, tr } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 import { Figure, GuideBox, GuideLine, GuideTag, GuideZone, InkCard, phys, PrintTemplate, SignArrow } from "./_parts"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  return { title: isLocale(locale) ? tr(locale, "印刷与活动", "Print & events") : "Print & events" }
+  return {
+    title: isLocale(locale) ? tr(locale, "印刷与活动", "Print & events") : "Print & events",
+    alternates: designAlternates(locale, "print"),
+  }
 }
 
 const URL = "https://rustfs.com"

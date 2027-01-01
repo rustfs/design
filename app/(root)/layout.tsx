@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
+import { designAlternates, siteOrigin } from "@/lib/seo"
 import "../globals.css"
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin),
+  alternates: designAlternates(),
   title: "RustFS Design System",
   icons: { icon: "/brand/logo/favicon.svg" },
   robots: { index: true, follow: true },

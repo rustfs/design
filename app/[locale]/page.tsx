@@ -6,8 +6,12 @@ import { LiveMatrix } from "@/components/brand/matrix-live"
 import { ShardMatrix } from "@/components/brand/matrix"
 import { CardLink, Page, PageFooter, Section, Table } from "@/components/site/page"
 import { href, isLocale, setLocale, t, type Locale } from "@/lib/i18n"
+import { designAlternates } from "@/lib/seo"
 
-export const metadata: Metadata = { title: { absolute: "RustFS Design System" } }
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  return { title: { absolute: "RustFS Design System" }, alternates: designAlternates(locale) }
+}
 
 export default async function Overview({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params
