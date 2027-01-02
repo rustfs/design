@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { ThemeProvider } from "next-themes"
 import { LocaleProvider } from "@/components/site/locale-provider"
 import { Shell } from "@/components/site/shell"
+import { SiteAnalytics } from "@/components/site/site-analytics"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { htmlLang, isLocale, locales, messagesFor, setLocale, tr, type Locale } from "@/lib/i18n"
@@ -63,6 +64,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             </TooltipProvider>
           </LocaleProvider>
         </ThemeProvider>
+        <SiteAnalytics />
       </body>
     </html>
   )
