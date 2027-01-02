@@ -3,6 +3,7 @@ import { Archivo, Geist, Geist_Mono } from "next/font/google"
 import Link from "next/link"
 import { Wordmark } from "@/components/brand/logo"
 import { Stripe } from "@/components/brand/stripe"
+import { SiteAnalytics } from "@/components/site/site-analytics"
 import "./globals.css"
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" })
@@ -46,6 +47,7 @@ export default function GlobalNotFound() {
             ))}
           </nav>
         </main>
+        <SiteAnalytics />
       </body>
     </html>
   )
